@@ -1,115 +1,265 @@
-<div align="left">
-  <a href="https://lisk.com"><img alt="Lisk" src="./packages/nextjs/public/readme-banner.png" width="100%"></a>
+# 🎓 VeriCred - Tamper-Proof Credential Verification
+
+<div align="center">
+  <img alt="VeriCred Logo" src="https://via.placeholder.com/800x200/1e293b/60a5fa?text=VeriCred+-+Blockchain+Credential+Verification" width="100%">
+</div>
+
+<div align="center">
+  <strong>Empowering emerging markets with blockchain-based credential verification on Lisk</strong>
 </div>
 
 <br />
 
-Scaffold-Lisk is a fork of Scaffold-OP with minimal differences, providing additional dApp examples, native support for Superchain testnets, and more low-level instructions. We highly recommend the Scaffold-ETH2 docs as the primary guideline.
+VeriCred is a tamper-proof credential verification platform built on Lisk Layer-2. It enables educational institutions, employers, and certification bodies to issue verifiable digital credentials that cannot be forged, altered, or lost.
 
-🧪 An open-source, up-to-date toolkit for building decentralized applications (dapps) on the Ethereum blockchain. It's designed to make it easier for developers to create and deploy smart contracts and build user interfaces that interact with those contracts.
+## 🌟 Features
 
-⚙️ Built using NextJS, RainbowKit, Hardhat, Wagmi, Viem, and Typescript.
+- 🛡️ **Tamper-Proof**: Credentials stored on blockchain cannot be altered or forged
+- ⚡ **Instant Verification**: Verify any credential in seconds without contacting the issuer
+- 💰 **Cost Effective**: Low transaction costs on Lisk Layer-2 enable global accessibility
+- 🌍 **Global Reach**: Accessible from anywhere with just an internet connection
+- 🎓 **Soulbound NFTs**: Non-transferable tokens ensure credentials stay with rightful owners
+- 🏢 **Issuer Registry**: Verified institutions can issue credentials with full transparency
 
-- ✅ **Contract Hot Reload**: Your frontend auto-adapts to your smart contract as you edit it.
-- 🪝 **[Custom hooks](https://docs.scaffoldeth.io/hooks/)**: Collection of React hooks wrapper around [wagmi](https://wagmi.sh/) to simplify interactions with smart contracts with typescript autocompletion.
-- 🧱 [**Components**](https://docs.scaffoldeth.io/components/): Collection of common web3 components to quickly build your frontend.
-- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet.
-- 🔐 **Integration with Wallet Providers**: Connect to different wallet providers and interact with the Ethereum network.
+## 🚀 Live Demo
 
-<div align="center" style="margin-top: 24px;">
-  <img alt="App demo" src="./packages/nextjs/public/scaffold-lisk-landing.png" width="100%">
+- **Frontend**: [VeriCred Platform](http://localhost:3000)
+- **Contracts**: Deployed on Lisk Sepolia Testnet
+- **Block Explorer**: [View on Lisk Sepolia](https://sepolia-blockscout.lisk.com/)
+
+## 📋 Contract Addresses (Lisk Sepolia)
+
+| Contract | Address | Description |
+|----------|---------|-------------|
+| VeriCredRegistry | `0xfcDB4564c18A9134002b9771816092C9693622e3` | Manages issuers and credential types |
+| VeriCredNFT | `0x927b167526bAbB9be047421db732C663a0b77B11` | Issues and manages credential NFTs |
+
+## 🎯 Use Cases
+
+### 🎓 Educational Institutions
+- Issue tamper-proof diplomas and certificates
+- Reduce administrative burden of verification requests
+- Enable students to instantly prove qualifications
+- Combat credential fraud and forgery
+
+### 🏢 Employers & Organizations
+- Instantly verify candidate qualifications
+- Reduce hiring risks and costs
+- Issue professional certifications
+- Create transparent development paths
+
+### 🌍 Emerging Markets
+- Access to global credential verification
+- Enable cross-border education and employment
+- Reduce barriers to international opportunities
+- Build trust in local institutions
+
+## 🛠 Technology Stack
+
+- **Blockchain**: Lisk (Optimistic Layer-2)
+- **Smart Contracts**: Solidity with OpenZeppelin security
+- **Frontend**: Next.js 14 with TypeScript
+- **Development**: Hardhat, Scaffold-Lisk
+- **Authentication**: RainbowKit, Wagmi
+- **Styling**: Tailwind CSS, DaisyUI
+
+## 🏗️ Architecture
+
+```
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│   Frontend      │    │  Smart Contract │    │   Lisk L2       │
+│   (Next.js)     │◄──►│   (Solidity)    │◄──►│  (Blockchain)   │
+│                 │    │                 │    │                 │
+│ • Issue UI      │    │ • VeriCredNFT   │    │ • Low Cost Tx   │
+│ • Verify UI     │    │ • Registry      │    │ • Fast Finality │
+│ • Wallet        │    │ • Access Control│    │ • OP Stack      │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+```
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (>= v18.17)
+- [Yarn](https://yarnpkg.com/)
+- [Git](https://git-scm.com/)
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/GeorgeNode/VeriCred.git
+   cd VeriCred
+   yarn install
+   ```
+
+2. **Environment Setup**
+   ```bash
+   cd packages/hardhat
+   cp .env.example .env
+   # Add your private key and Alchemy API key
+   ```
+
+3. **Run Local Development**
+   ```bash
+   # Terminal 1: Start local blockchain
+   yarn chain
+   
+   # Terminal 2: Deploy contracts
+   yarn deploy
+   
+   # Terminal 3: Start frontend
+   yarn start
+   ```
+
+4. **Visit the App**
+   Open [http://localhost:3000](http://localhost:3000) in your browser
+
+### Automated Setup
+
+Use our automated setup script for guided deployment:
+
+```bash
+# Run comprehensive setup wizard
+yarn setup
+
+# Check deployment status
+yarn status
+
+# Validate before deployment
+yarn checklist
+```
+
+## 📖 How It Works
+
+### 1. **Issuer Registration**
+Authorized institutions register in the VeriCredRegistry contract with admin approval.
+
+### 2. **Credential Issuance**
+Verified issuers mint soulbound NFTs containing credential metadata to recipient wallets.
+
+### 3. **Instant Verification**
+Anyone can verify credential authenticity by checking the blockchain record.
+
+### 4. **Tamper-Proof Storage**
+All credential data is immutably stored on Lisk, preventing fraud and forgery.
+
+## 🧪 Testing
+
+Run comprehensive tests:
+
+```bash
+# Run all tests
+yarn test
+
+# Test with gas reporting
+yarn test:gas
+
+# Test coverage
+yarn test:coverage
+```
+
+## 🌐 Deployment
+
+### Lisk Sepolia Testnet
+
+1. **Get testnet funds**
+   - [Superchain Faucet](https://app.optimism.io/faucet)
+   - [Paradigm Faucet](https://faucet.paradigm.xyz/)
+
+2. **Deploy to testnet**
+   ```bash
+   yarn deploy --network liskSepolia
+   ```
+
+3. **Verify contracts**
+   ```bash
+   yarn verify --network liskSepolia
+   ```
+
+### Mainnet Deployment
+
+1. **Security audit** (recommended)
+2. **Update environment variables**
+3. **Deploy with multi-sig** (recommended)
+
+```bash
+yarn deploy --network lisk
+```
+
+## 🔧 Smart Contract API
+
+### VeriCredRegistry
+
+```solidity
+// Add authorized issuer
+function addIssuer(address issuer) external onlyOwner
+
+// Add credential type
+function addCredentialType(string name, string description) external onlyOwner
+
+// Verify credential
+function verifyCredential(uint256 tokenId) external view returns (bool)
+```
+
+### VeriCredNFT
+
+```solidity
+// Issue credential
+function issueCredential(
+    address recipient,
+    uint256 credentialTypeId,
+    uint256 expiresAt,
+    string metadata
+) external onlyIssuer
+
+// Check validity
+function isValidCredential(uint256 tokenId) external view returns (bool)
+
+// Revoke credential
+function revokeCredential(uint256 tokenId) external onlyIssuer
+```
+
+## 🤝 Contributing
+
+We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md).
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 🎉 Hackathon Submission
+
+This project was built for the **Lisk Hackathon**, focusing on:
+
+- **Theme**: Emerging markets and global accessibility
+- **Innovation**: Tamper-proof credential verification
+- **Impact**: Reducing fraud and enabling opportunities
+- **Technical Excellence**: Production-ready smart contracts
+- **User Experience**: Intuitive and accessible interface
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- [Lisk](https://lisk.com/) for the Layer-2 infrastructure
+- [Scaffold-Lisk](https://github.com/LiskHQ/scaffold-lisk) for the development framework
+- [OpenZeppelin](https://openzeppelin.com/) for security standards
+- The entire Lisk and Ethereum communities
+
+## 📞 Contact
+
+- **Project**: [VeriCred](https://github.com/GeorgeNode/VeriCred)
+- **Developer**: GeorgeNode
+- **Email**: george.uche2024@gmail.com
+- **Social**: [@GeorgeNode](https://github.com/GeorgeNode)
+
+---
+
+<div align="center">
+  <strong>🌍 Building trust in credentials, one verification at a time</strong>
 </div>
-
-## Requirements
-
-Before you begin, you need to install the following tools:
-
-- [Node (>= v18.17)](https://nodejs.org/en/download/)
-- Yarn ([v1](https://classic.yarnpkg.com/en/docs/install/) or [v2+](https://yarnpkg.com/getting-started/install))
-- [Git](https://git-scm.com/downloads)
-
-## Quickstart
-
-To get started with Scaffold-Lisk, follow the steps below:
-
-1. Clone this repo & install dependencies
-
-```
-git clone https://github.com/LiskHQ/scaffold-lisk.git
-cd scaffold-lisk
-yarn install
-```
-
-2. Run a local network in the first terminal:
-
-```
-yarn chain
-```
-
-This command starts a local Ethereum network using Hardhat. The network runs on your local machine and can be used for testing and development. You can customize the network configuration in `hardhat.config.ts`.
-
-3. On a second terminal, deploy the test contract:
-
-```
-yarn deploy
-```
-
-This command deploys a test smart contract to the local network. The contract is located in `packages/hardhat/contracts` and can be modified to suit your needs. The `yarn deploy` command uses the deploy script located in `packages/hardhat/deploy` to deploy the contract to the network. You can also customize the deploy script.
-
-4. On the same terminal, start your NextJS app:
-
-```
-yarn start
-```
-
-Visit your app on: `http://localhost:3000`. You can interact with your smart contract using the `Debug Contracts` page. You can tweak the app config in `packages/nextjs/scaffold.config.ts`.
-
-Run smart contract test with `yarn hardhat:test`
-
-- Edit your smart contract `YourContract.sol` in `packages/hardhat/contracts`
-- Edit your frontend in `packages/nextjs/pages`
-- Edit your deployment scripts in `packages/hardhat/deploy`
-
-## Deploy Contracts to Superchain Testnet(s)
-
-To deploy contracts to a remote testnet (e.g. Optimism Sepolia), follow the steps below:
-
-1. Get Superchain Sepolia ETH from the [Superchain Faucet](https://app.optimism.io/faucet)
-
-2. Inside the `packages/hardhat` directory, copy `.env.example` to `.env`.
-
-   ```bash
-   cd packages/hardhat && cp .env.example .env
-   ```
-
-3. Edit your `.env` to specify the environment variables. Only specifying the `DEPLOYER_PRIVATE_KEY` is necessary here. The contract will be deployed from the address associated with this private key, so make sure it has enough Sepolia ETH.
-
-   ```bash
-   DEPLOYER_PRIVATE_KEY = "your_private_key_with_sepolia_ETH";
-   ```
-
-4. Inside `scaffold-lisk`, run
-
-   ```bash
-   yarn deploy --network-options
-   ```
-
-   Use spacebar to make your selection(s). This command deploys all smart contracts in `packages/hardhat/contracts` to the selected network(s). Alternatively, you can try
-
-   ```bash
-   yarn deploy --network networkName
-   ```
-
-   Network names are found in `hardhat.config.js`. Please ensure you have enough Sepolia ETH on all these Superchains. If the deployments are successful, you will see the deployment tx hash on the terminal.
-
-## Adding Foundry
-
-Hardhat's NodeJS stack and cleaner deployment management makes it a better default for Scaffold-Lisk.
-
-To add Foundry to Scaffold-Lisk, follow this simple [tutorial](https://hardhat.org/hardhat-runner/docs/advanced/hardhat-and-foundry) by Hardhat. We recommend users who want more robust and faster testing to add Foundry.
-
-## Documentation
-
-We highly recommend visiting the original [docs](https://docs.scaffoldeth.io) to learn how to start building with Scaffold-ETH 2.
-
-To know more about its features, check out their [website](https://scaffoldeth.io).
