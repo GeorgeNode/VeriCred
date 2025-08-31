@@ -1,0 +1,1495 @@
+{
+  "address": "0xfcDB4564c18A9134002b9771816092C9693622e3",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "initialAdmin",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "AccessControlBadConfirmation",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "neededRole",
+          "type": "bytes32"
+        }
+      ],
+      "name": "AccessControlUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "EnforcedPause",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ExpectedPause",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "typeName",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "addedBy",
+          "type": "address"
+        }
+      ],
+      "name": "CredentialTypeAdded",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "issuerAddress",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "credentialType",
+          "type": "string"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "authorizedBy",
+          "type": "address"
+        }
+      ],
+      "name": "IssuerAuthorizedForCredentialType",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "issuerAddress",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "country",
+          "type": "string"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "registeredBy",
+          "type": "address"
+        }
+      ],
+      "name": "IssuerRegistered",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "issuerAddress",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "isActive",
+          "type": "bool"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "changedBy",
+          "type": "address"
+        }
+      ],
+      "name": "IssuerStatusChanged",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "issuerAddress",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "verifiedBy",
+          "type": "address"
+        }
+      ],
+      "name": "IssuerVerified",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "Paused",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "role",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "previousAdminRole",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "newAdminRole",
+          "type": "bytes32"
+        }
+      ],
+      "name": "RoleAdminChanged",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "role",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "sender",
+          "type": "address"
+        }
+      ],
+      "name": "RoleGranted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "role",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "sender",
+          "type": "address"
+        }
+      ],
+      "name": "RoleRevoked",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "Unpaused",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "ADMIN_ROLE",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "DEFAULT_ADMIN_ROLE",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "VERIFIER_ROLE",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "typeName",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "description",
+          "type": "string"
+        }
+      ],
+      "name": "addCredentialType",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "issuerAddress",
+          "type": "address"
+        },
+        {
+          "internalType": "string",
+          "name": "credentialType",
+          "type": "string"
+        }
+      ],
+      "name": "authorizeIssuerForCredentialType",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "credentialTypeNames",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "name": "credentialTypes",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "description",
+          "type": "string"
+        },
+        {
+          "internalType": "bool",
+          "name": "isActive",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint256",
+          "name": "createdDate",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getAllCredentialTypes",
+      "outputs": [
+        {
+          "internalType": "string[]",
+          "name": "types",
+          "type": "string[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getAllIssuers",
+      "outputs": [
+        {
+          "internalType": "address[]",
+          "name": "addresses",
+          "type": "address[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "issuerAddress",
+          "type": "address"
+        }
+      ],
+      "name": "getIssuerCredentialTypes",
+      "outputs": [
+        {
+          "internalType": "string[]",
+          "name": "",
+          "type": "string[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "issuerAddress",
+          "type": "address"
+        }
+      ],
+      "name": "getIssuerInfo",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "country",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "website",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "contactEmail",
+              "type": "string"
+            },
+            {
+              "internalType": "bool",
+              "name": "isVerified",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "isActive",
+              "type": "bool"
+            },
+            {
+              "internalType": "uint256",
+              "name": "registrationDate",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "credentialsIssued",
+              "type": "uint256"
+            },
+            {
+              "internalType": "string[]",
+              "name": "credentialTypes",
+              "type": "string[]"
+            }
+          ],
+          "internalType": "struct VeriCredRegistry.IssuerInfo",
+          "name": "issuerInfo",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "role",
+          "type": "bytes32"
+        }
+      ],
+      "name": "getRoleAdmin",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getVerifiedIssuers",
+      "outputs": [
+        {
+          "internalType": "address[]",
+          "name": "verifiedIssuers",
+          "type": "address[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "role",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "grantRole",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "role",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "hasRole",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "issuerAddress",
+          "type": "address"
+        }
+      ],
+      "name": "incrementCredentialCount",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "issuerAddress",
+          "type": "address"
+        },
+        {
+          "internalType": "string",
+          "name": "credentialType",
+          "type": "string"
+        }
+      ],
+      "name": "isIssuerAuthorized",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "authorized",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "issuerAddresses",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        },
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "name": "issuerCredentialTypes",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "issuers",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "country",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "website",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "contactEmail",
+          "type": "string"
+        },
+        {
+          "internalType": "bool",
+          "name": "isVerified",
+          "type": "bool"
+        },
+        {
+          "internalType": "bool",
+          "name": "isActive",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint256",
+          "name": "registrationDate",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "credentialsIssued",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pause",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "paused",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "issuerAddress",
+          "type": "address"
+        },
+        {
+          "internalType": "string",
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "country",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "website",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "contactEmail",
+          "type": "string"
+        }
+      ],
+      "name": "registerIssuer",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "role",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "callerConfirmation",
+          "type": "address"
+        }
+      ],
+      "name": "renounceRole",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "role",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "revokeRole",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "issuerAddress",
+          "type": "address"
+        },
+        {
+          "internalType": "bool",
+          "name": "isActive",
+          "type": "bool"
+        }
+      ],
+      "name": "setIssuerStatus",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes4",
+          "name": "interfaceId",
+          "type": "bytes4"
+        }
+      ],
+      "name": "supportsInterface",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "unpause",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "issuerAddress",
+          "type": "address"
+        }
+      ],
+      "name": "verifyIssuer",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0x3bca363ce835beb7d748eb24b8d127b039e71d5ab0eebdab0fca03034d88cd07",
+  "receipt": {
+    "to": null,
+    "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "contractAddress": "0xfcDB4564c18A9134002b9771816092C9693622e3",
+    "transactionIndex": 1,
+    "gasUsed": "3607214",
+    "logsBloom": "0x00000004000000000000000000000000000000040000000000020000000000000000000000000000000000000000000000000000000000200000000000000000100000000000000000000000000000000000000020000000000000000000000000000000020000000000000100000800000000000000000800000000000000000000000000000000000000000000004000000000000000000000000000000000000010000000000000100000000000000000000000000000001000000000000000000000000000200000000000000000000100002000004100000000800020000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x7feb0b60831de5600377b6d0d1c95b556e9c51bd7823f20869d61d7c513aaa88",
+    "transactionHash": "0x3bca363ce835beb7d748eb24b8d127b039e71d5ab0eebdab0fca03034d88cd07",
+    "logs": [
+      {
+        "transactionIndex": 1,
+        "blockNumber": 25661757,
+        "transactionHash": "0x3bca363ce835beb7d748eb24b8d127b039e71d5ab0eebdab0fca03034d88cd07",
+        "address": "0xfcDB4564c18A9134002b9771816092C9693622e3",
+        "topics": [
+          "0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+        ],
+        "data": "0x",
+        "logIndex": 0,
+        "blockHash": "0x7feb0b60831de5600377b6d0d1c95b556e9c51bd7823f20869d61d7c513aaa88"
+      },
+      {
+        "transactionIndex": 1,
+        "blockNumber": 25661757,
+        "transactionHash": "0x3bca363ce835beb7d748eb24b8d127b039e71d5ab0eebdab0fca03034d88cd07",
+        "address": "0xfcDB4564c18A9134002b9771816092C9693622e3",
+        "topics": [
+          "0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d",
+          "0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775",
+          "0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+        ],
+        "data": "0x",
+        "logIndex": 1,
+        "blockHash": "0x7feb0b60831de5600377b6d0d1c95b556e9c51bd7823f20869d61d7c513aaa88"
+      },
+      {
+        "transactionIndex": 1,
+        "blockNumber": 25661757,
+        "transactionHash": "0x3bca363ce835beb7d748eb24b8d127b039e71d5ab0eebdab0fca03034d88cd07",
+        "address": "0xfcDB4564c18A9134002b9771816092C9693622e3",
+        "topics": [
+          "0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d",
+          "0x0ce23c3e399818cfee81a7ab0880f714e53d7672b08df0fa62f2843416e1ea09",
+          "0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+        ],
+        "data": "0x",
+        "logIndex": 2,
+        "blockHash": "0x7feb0b60831de5600377b6d0d1c95b556e9c51bd7823f20869d61d7c513aaa88"
+      },
+      {
+        "transactionIndex": 1,
+        "blockNumber": 25661757,
+        "transactionHash": "0x3bca363ce835beb7d748eb24b8d127b039e71d5ab0eebdab0fca03034d88cd07",
+        "address": "0xfcDB4564c18A9134002b9771816092C9693622e3",
+        "topics": [
+          "0x5a807d8d89030f8aab12598a6d14043db0b4ff3854a3aa68efb66d9eeb6d24ce",
+          "0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+        ],
+        "data": "0x00000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000f42616368656c6f722044656772656500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009456475636174696f6e0000000000000000000000000000000000000000000000",
+        "logIndex": 3,
+        "blockHash": "0x7feb0b60831de5600377b6d0d1c95b556e9c51bd7823f20869d61d7c513aaa88"
+      },
+      {
+        "transactionIndex": 1,
+        "blockNumber": 25661757,
+        "transactionHash": "0x3bca363ce835beb7d748eb24b8d127b039e71d5ab0eebdab0fca03034d88cd07",
+        "address": "0xfcDB4564c18A9134002b9771816092C9693622e3",
+        "topics": [
+          "0x5a807d8d89030f8aab12598a6d14043db0b4ff3854a3aa68efb66d9eeb6d24ce",
+          "0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+        ],
+        "data": "0x00000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000d4d617374657220446567726565000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009456475636174696f6e0000000000000000000000000000000000000000000000",
+        "logIndex": 4,
+        "blockHash": "0x7feb0b60831de5600377b6d0d1c95b556e9c51bd7823f20869d61d7c513aaa88"
+      },
+      {
+        "transactionIndex": 1,
+        "blockNumber": 25661757,
+        "transactionHash": "0x3bca363ce835beb7d748eb24b8d127b039e71d5ab0eebdab0fca03034d88cd07",
+        "address": "0xfcDB4564c18A9134002b9771816092C9693622e3",
+        "topics": [
+          "0x5a807d8d89030f8aab12598a6d14043db0b4ff3854a3aa68efb66d9eeb6d24ce",
+          "0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+        ],
+        "data": "0x00000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000350684400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009456475636174696f6e0000000000000000000000000000000000000000000000",
+        "logIndex": 5,
+        "blockHash": "0x7feb0b60831de5600377b6d0d1c95b556e9c51bd7823f20869d61d7c513aaa88"
+      },
+      {
+        "transactionIndex": 1,
+        "blockNumber": 25661757,
+        "transactionHash": "0x3bca363ce835beb7d748eb24b8d127b039e71d5ab0eebdab0fca03034d88cd07",
+        "address": "0xfcDB4564c18A9134002b9771816092C9693622e3",
+        "topics": [
+          "0x5a807d8d89030f8aab12598a6d14043db0b4ff3854a3aa68efb66d9eeb6d24ce",
+          "0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+        ],
+        "data": "0x00000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000001850726f66657373696f6e616c2043657274696669636174650000000000000000000000000000000000000000000000000000000000000000000000000000000c50726f66657373696f6e616c0000000000000000000000000000000000000000",
+        "logIndex": 6,
+        "blockHash": "0x7feb0b60831de5600377b6d0d1c95b556e9c51bd7823f20869d61d7c513aaa88"
+      },
+      {
+        "transactionIndex": 1,
+        "blockNumber": 25661757,
+        "transactionHash": "0x3bca363ce835beb7d748eb24b8d127b039e71d5ab0eebdab0fca03034d88cd07",
+        "address": "0xfcDB4564c18A9134002b9771816092C9693622e3",
+        "topics": [
+          "0x5a807d8d89030f8aab12598a6d14043db0b4ff3854a3aa68efb66d9eeb6d24ce",
+          "0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+        ],
+        "data": "0x00000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000b536b696c6c2042616467650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005536b696c6c000000000000000000000000000000000000000000000000000000",
+        "logIndex": 7,
+        "blockHash": "0x7feb0b60831de5600377b6d0d1c95b556e9c51bd7823f20869d61d7c513aaa88"
+      },
+      {
+        "transactionIndex": 1,
+        "blockNumber": 25661757,
+        "transactionHash": "0x3bca363ce835beb7d748eb24b8d127b039e71d5ab0eebdab0fca03034d88cd07",
+        "address": "0xfcDB4564c18A9134002b9771816092C9693622e3",
+        "topics": [
+          "0x5a807d8d89030f8aab12598a6d14043db0b4ff3854a3aa68efb66d9eeb6d24ce",
+          "0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+        ],
+        "data": "0x000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000011436f7572736520436f6d706c6574696f6e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009456475636174696f6e0000000000000000000000000000000000000000000000",
+        "logIndex": 8,
+        "blockHash": "0x7feb0b60831de5600377b6d0d1c95b556e9c51bd7823f20869d61d7c513aaa88"
+      }
+    ],
+    "blockNumber": 25661757,
+    "cumulativeGasUsed": "3653358",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+  ],
+  "numDeployments": 1,
+  "solcInputHash": "6e658689c9e77114107d7f26ad1dd50e",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.20+commit.a1b79de6\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"initialAdmin\",\"type\":\"address\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"AccessControlBadConfirmation\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"},{\"internalType\":\"bytes32\",\"name\":\"neededRole\",\"type\":\"bytes32\"}],\"name\":\"AccessControlUnauthorizedAccount\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"EnforcedPause\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ExpectedPause\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"string\",\"name\":\"typeName\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"string\",\"name\":\"category\",\"type\":\"string\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"addedBy\",\"type\":\"address\"}],\"name\":\"CredentialTypeAdded\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"issuerAddress\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"string\",\"name\":\"credentialType\",\"type\":\"string\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"authorizedBy\",\"type\":\"address\"}],\"name\":\"IssuerAuthorizedForCredentialType\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"issuerAddress\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"string\",\"name\":\"name\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"string\",\"name\":\"country\",\"type\":\"string\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"registeredBy\",\"type\":\"address\"}],\"name\":\"IssuerRegistered\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"issuerAddress\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"bool\",\"name\":\"isActive\",\"type\":\"bool\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"changedBy\",\"type\":\"address\"}],\"name\":\"IssuerStatusChanged\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"issuerAddress\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"verifiedBy\",\"type\":\"address\"}],\"name\":\"IssuerVerified\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"Paused\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"role\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"previousAdminRole\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"newAdminRole\",\"type\":\"bytes32\"}],\"name\":\"RoleAdminChanged\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"role\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"sender\",\"type\":\"address\"}],\"name\":\"RoleGranted\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"role\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"sender\",\"type\":\"address\"}],\"name\":\"RoleRevoked\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"Unpaused\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"ADMIN_ROLE\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"DEFAULT_ADMIN_ROLE\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"VERIFIER_ROLE\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"string\",\"name\":\"typeName\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"category\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"description\",\"type\":\"string\"}],\"name\":\"addCredentialType\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"issuerAddress\",\"type\":\"address\"},{\"internalType\":\"string\",\"name\":\"credentialType\",\"type\":\"string\"}],\"name\":\"authorizeIssuerForCredentialType\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"credentialTypeNames\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"name\":\"credentialTypes\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"name\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"category\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"description\",\"type\":\"string\"},{\"internalType\":\"bool\",\"name\":\"isActive\",\"type\":\"bool\"},{\"internalType\":\"uint256\",\"name\":\"createdDate\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getAllCredentialTypes\",\"outputs\":[{\"internalType\":\"string[]\",\"name\":\"types\",\"type\":\"string[]\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getAllIssuers\",\"outputs\":[{\"internalType\":\"address[]\",\"name\":\"addresses\",\"type\":\"address[]\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"issuerAddress\",\"type\":\"address\"}],\"name\":\"getIssuerCredentialTypes\",\"outputs\":[{\"internalType\":\"string[]\",\"name\":\"\",\"type\":\"string[]\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"issuerAddress\",\"type\":\"address\"}],\"name\":\"getIssuerInfo\",\"outputs\":[{\"components\":[{\"internalType\":\"string\",\"name\":\"name\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"country\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"website\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"contactEmail\",\"type\":\"string\"},{\"internalType\":\"bool\",\"name\":\"isVerified\",\"type\":\"bool\"},{\"internalType\":\"bool\",\"name\":\"isActive\",\"type\":\"bool\"},{\"internalType\":\"uint256\",\"name\":\"registrationDate\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"credentialsIssued\",\"type\":\"uint256\"},{\"internalType\":\"string[]\",\"name\":\"credentialTypes\",\"type\":\"string[]\"}],\"internalType\":\"struct VeriCredRegistry.IssuerInfo\",\"name\":\"issuerInfo\",\"type\":\"tuple\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"role\",\"type\":\"bytes32\"}],\"name\":\"getRoleAdmin\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getVerifiedIssuers\",\"outputs\":[{\"internalType\":\"address[]\",\"name\":\"verifiedIssuers\",\"type\":\"address[]\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"role\",\"type\":\"bytes32\"},{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"grantRole\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"role\",\"type\":\"bytes32\"},{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"hasRole\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"issuerAddress\",\"type\":\"address\"}],\"name\":\"incrementCredentialCount\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"issuerAddress\",\"type\":\"address\"},{\"internalType\":\"string\",\"name\":\"credentialType\",\"type\":\"string\"}],\"name\":\"isIssuerAuthorized\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"authorized\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"issuerAddresses\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"},{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"name\":\"issuerCredentialTypes\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"name\":\"issuers\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"name\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"country\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"website\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"contactEmail\",\"type\":\"string\"},{\"internalType\":\"bool\",\"name\":\"isVerified\",\"type\":\"bool\"},{\"internalType\":\"bool\",\"name\":\"isActive\",\"type\":\"bool\"},{\"internalType\":\"uint256\",\"name\":\"registrationDate\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"credentialsIssued\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pause\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"paused\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"issuerAddress\",\"type\":\"address\"},{\"internalType\":\"string\",\"name\":\"name\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"country\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"website\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"contactEmail\",\"type\":\"string\"}],\"name\":\"registerIssuer\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"role\",\"type\":\"bytes32\"},{\"internalType\":\"address\",\"name\":\"callerConfirmation\",\"type\":\"address\"}],\"name\":\"renounceRole\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"role\",\"type\":\"bytes32\"},{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"revokeRole\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"issuerAddress\",\"type\":\"address\"},{\"internalType\":\"bool\",\"name\":\"isActive\",\"type\":\"bool\"}],\"name\":\"setIssuerStatus\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes4\",\"name\":\"interfaceId\",\"type\":\"bytes4\"}],\"name\":\"supportsInterface\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"unpause\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"issuerAddress\",\"type\":\"address\"}],\"name\":\"verifyIssuer\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"details\":\"Registry contract for managing approved credential issuers and verification standards\",\"errors\":{\"AccessControlBadConfirmation()\":[{\"details\":\"The caller of a function is not the expected one. NOTE: Don't confuse with {AccessControlUnauthorizedAccount}.\"}],\"AccessControlUnauthorizedAccount(address,bytes32)\":[{\"details\":\"The `account` is missing a role.\"}],\"EnforcedPause()\":[{\"details\":\"The operation failed because the contract is paused.\"}],\"ExpectedPause()\":[{\"details\":\"The operation failed because the contract is not paused.\"}]},\"events\":{\"Paused(address)\":{\"details\":\"Emitted when the pause is triggered by `account`.\"},\"RoleAdminChanged(bytes32,bytes32,bytes32)\":{\"details\":\"Emitted when `newAdminRole` is set as ``role``'s admin role, replacing `previousAdminRole` `DEFAULT_ADMIN_ROLE` is the starting admin for all roles, despite {RoleAdminChanged} not being emitted to signal this.\"},\"RoleGranted(bytes32,address,address)\":{\"details\":\"Emitted when `account` is granted `role`. `sender` is the account that originated the contract call. This account bears the admin role (for the granted role). Expected in cases where the role was granted using the internal {AccessControl-_grantRole}.\"},\"RoleRevoked(bytes32,address,address)\":{\"details\":\"Emitted when `account` is revoked `role`. `sender` is the account that originated the contract call:   - if using `revokeRole`, it is the admin role bearer   - if using `renounceRole`, it is the role bearer (i.e. `account`)\"},\"Unpaused(address)\":{\"details\":\"Emitted when the pause is lifted by `account`.\"}},\"kind\":\"dev\",\"methods\":{\"addCredentialType(string,string,string)\":{\"details\":\"Add a new credential type\",\"params\":{\"category\":\"Category of the credential\",\"description\":\"Description of the credential type\",\"typeName\":\"Name of the credential type\"}},\"authorizeIssuerForCredentialType(address,string)\":{\"details\":\"Authorize an issuer to issue a specific credential type\",\"params\":{\"credentialType\":\"Type of credential to authorize\",\"issuerAddress\":\"Address of the issuer\"}},\"constructor\":{\"details\":\"Constructor\",\"params\":{\"initialAdmin\":\"Address that will receive admin role\"}},\"getAllCredentialTypes()\":{\"details\":\"Get all available credential types\",\"returns\":{\"types\":\"Array of credential type names\"}},\"getAllIssuers()\":{\"details\":\"Get all registered issuers\",\"returns\":{\"addresses\":\"Array of issuer addresses\"}},\"getIssuerCredentialTypes(address)\":{\"details\":\"Get all authorized credential types for an issuer\",\"params\":{\"issuerAddress\":\"Address of the issuer\"},\"returns\":{\"_0\":\"credentialTypes Array of authorized credential types\"}},\"getIssuerInfo(address)\":{\"details\":\"Get issuer information\",\"params\":{\"issuerAddress\":\"Address of the issuer\"},\"returns\":{\"issuerInfo\":\"Complete issuer information\"}},\"getRoleAdmin(bytes32)\":{\"details\":\"Returns the admin role that controls `role`. See {grantRole} and {revokeRole}. To change a role's admin, use {_setRoleAdmin}.\"},\"getVerifiedIssuers()\":{\"details\":\"Get verified issuers only\",\"returns\":{\"verifiedIssuers\":\"Array of verified issuer addresses\"}},\"grantRole(bytes32,address)\":{\"details\":\"Grants `role` to `account`. If `account` had not been already granted `role`, emits a {RoleGranted} event. Requirements: - the caller must have ``role``'s admin role. May emit a {RoleGranted} event.\"},\"hasRole(bytes32,address)\":{\"details\":\"Returns `true` if `account` has been granted `role`.\"},\"incrementCredentialCount(address)\":{\"details\":\"Increment credential count for an issuer (called by VeriCredNFT contract)\",\"params\":{\"issuerAddress\":\"Address of the issuer\"}},\"isIssuerAuthorized(address,string)\":{\"details\":\"Check if an issuer is authorized to issue a specific credential type\",\"params\":{\"credentialType\":\"Type of credential\",\"issuerAddress\":\"Address of the issuer\"},\"returns\":{\"authorized\":\"Whether the issuer is authorized\"}},\"pause()\":{\"details\":\"Emergency pause\"},\"paused()\":{\"details\":\"Returns true if the contract is paused, and false otherwise.\"},\"registerIssuer(address,string,string,string,string)\":{\"details\":\"Register a new issuer\",\"params\":{\"contactEmail\":\"Contact email\",\"country\":\"Country of operation\",\"issuerAddress\":\"Address of the issuer\",\"name\":\"Institution/Organization name\",\"website\":\"Official website\"}},\"renounceRole(bytes32,address)\":{\"details\":\"Revokes `role` from the calling account. Roles are often managed via {grantRole} and {revokeRole}: this function's purpose is to provide a mechanism for accounts to lose their privileges if they are compromised (such as when a trusted device is misplaced). If the calling account had been revoked `role`, emits a {RoleRevoked} event. Requirements: - the caller must be `callerConfirmation`. May emit a {RoleRevoked} event.\"},\"revokeRole(bytes32,address)\":{\"details\":\"Revokes `role` from `account`. If `account` had been granted `role`, emits a {RoleRevoked} event. Requirements: - the caller must have ``role``'s admin role. May emit a {RoleRevoked} event.\"},\"setIssuerStatus(address,bool)\":{\"details\":\"Change issuer status (activate/deactivate)\",\"params\":{\"isActive\":\"New status\",\"issuerAddress\":\"Address of the issuer\"}},\"supportsInterface(bytes4)\":{\"details\":\"Returns true if this contract implements the interface defined by `interfaceId`. See the corresponding https://eips.ethereum.org/EIPS/eip-165#how-interfaces-are-identified[ERC section] to learn more about how these ids are created. This function call must use less than 30 000 gas.\"},\"unpause()\":{\"details\":\"Unpause\"},\"verifyIssuer(address)\":{\"details\":\"Verify an issuer (mark as verified after due diligence)\",\"params\":{\"issuerAddress\":\"Address of the issuer to verify\"}}},\"title\":\"VeriCredRegistry\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"notice\":\"This contract maintains a whitelist of approved educational institutions and certification bodies\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/VeriCredRegistry.sol\":\"VeriCredRegistry\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\"@openzeppelin/contracts/access/AccessControl.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.4.0) (access/AccessControl.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {IAccessControl} from \\\"./IAccessControl.sol\\\";\\nimport {Context} from \\\"../utils/Context.sol\\\";\\nimport {IERC165, ERC165} from \\\"../utils/introspection/ERC165.sol\\\";\\n\\n/**\\n * @dev Contract module that allows children to implement role-based access\\n * control mechanisms. This is a lightweight version that doesn't allow enumerating role\\n * members except through off-chain means by accessing the contract event logs. Some\\n * applications may benefit from on-chain enumerability, for those cases see\\n * {AccessControlEnumerable}.\\n *\\n * Roles are referred to by their `bytes32` identifier. These should be exposed\\n * in the external API and be unique. The best way to achieve this is by\\n * using `public constant` hash digests:\\n *\\n * ```solidity\\n * bytes32 public constant MY_ROLE = keccak256(\\\"MY_ROLE\\\");\\n * ```\\n *\\n * Roles can be used to represent a set of permissions. To restrict access to a\\n * function call, use {hasRole}:\\n *\\n * ```solidity\\n * function foo() public {\\n *     require(hasRole(MY_ROLE, msg.sender));\\n *     ...\\n * }\\n * ```\\n *\\n * Roles can be granted and revoked dynamically via the {grantRole} and\\n * {revokeRole} functions. Each role has an associated admin role, and only\\n * accounts that have a role's admin role can call {grantRole} and {revokeRole}.\\n *\\n * By default, the admin role for all roles is `DEFAULT_ADMIN_ROLE`, which means\\n * that only accounts with this role will be able to grant or revoke other\\n * roles. More complex role relationships can be created by using\\n * {_setRoleAdmin}.\\n *\\n * WARNING: The `DEFAULT_ADMIN_ROLE` is also its own admin: it has permission to\\n * grant and revoke this role. Extra precautions should be taken to secure\\n * accounts that have been granted it. We recommend using {AccessControlDefaultAdminRules}\\n * to enforce additional security measures for this role.\\n */\\nabstract contract AccessControl is Context, IAccessControl, ERC165 {\\n    struct RoleData {\\n        mapping(address account => bool) hasRole;\\n        bytes32 adminRole;\\n    }\\n\\n    mapping(bytes32 role => RoleData) private _roles;\\n\\n    bytes32 public constant DEFAULT_ADMIN_ROLE = 0x00;\\n\\n    /**\\n     * @dev Modifier that checks that an account has a specific role. Reverts\\n     * with an {AccessControlUnauthorizedAccount} error including the required role.\\n     */\\n    modifier onlyRole(bytes32 role) {\\n        _checkRole(role);\\n        _;\\n    }\\n\\n    /// @inheritdoc IERC165\\n    function supportsInterface(bytes4 interfaceId) public view virtual override returns (bool) {\\n        return interfaceId == type(IAccessControl).interfaceId || super.supportsInterface(interfaceId);\\n    }\\n\\n    /**\\n     * @dev Returns `true` if `account` has been granted `role`.\\n     */\\n    function hasRole(bytes32 role, address account) public view virtual returns (bool) {\\n        return _roles[role].hasRole[account];\\n    }\\n\\n    /**\\n     * @dev Reverts with an {AccessControlUnauthorizedAccount} error if `_msgSender()`\\n     * is missing `role`. Overriding this function changes the behavior of the {onlyRole} modifier.\\n     */\\n    function _checkRole(bytes32 role) internal view virtual {\\n        _checkRole(role, _msgSender());\\n    }\\n\\n    /**\\n     * @dev Reverts with an {AccessControlUnauthorizedAccount} error if `account`\\n     * is missing `role`.\\n     */\\n    function _checkRole(bytes32 role, address account) internal view virtual {\\n        if (!hasRole(role, account)) {\\n            revert AccessControlUnauthorizedAccount(account, role);\\n        }\\n    }\\n\\n    /**\\n     * @dev Returns the admin role that controls `role`. See {grantRole} and\\n     * {revokeRole}.\\n     *\\n     * To change a role's admin, use {_setRoleAdmin}.\\n     */\\n    function getRoleAdmin(bytes32 role) public view virtual returns (bytes32) {\\n        return _roles[role].adminRole;\\n    }\\n\\n    /**\\n     * @dev Grants `role` to `account`.\\n     *\\n     * If `account` had not been already granted `role`, emits a {RoleGranted}\\n     * event.\\n     *\\n     * Requirements:\\n     *\\n     * - the caller must have ``role``'s admin role.\\n     *\\n     * May emit a {RoleGranted} event.\\n     */\\n    function grantRole(bytes32 role, address account) public virtual onlyRole(getRoleAdmin(role)) {\\n        _grantRole(role, account);\\n    }\\n\\n    /**\\n     * @dev Revokes `role` from `account`.\\n     *\\n     * If `account` had been granted `role`, emits a {RoleRevoked} event.\\n     *\\n     * Requirements:\\n     *\\n     * - the caller must have ``role``'s admin role.\\n     *\\n     * May emit a {RoleRevoked} event.\\n     */\\n    function revokeRole(bytes32 role, address account) public virtual onlyRole(getRoleAdmin(role)) {\\n        _revokeRole(role, account);\\n    }\\n\\n    /**\\n     * @dev Revokes `role` from the calling account.\\n     *\\n     * Roles are often managed via {grantRole} and {revokeRole}: this function's\\n     * purpose is to provide a mechanism for accounts to lose their privileges\\n     * if they are compromised (such as when a trusted device is misplaced).\\n     *\\n     * If the calling account had been revoked `role`, emits a {RoleRevoked}\\n     * event.\\n     *\\n     * Requirements:\\n     *\\n     * - the caller must be `callerConfirmation`.\\n     *\\n     * May emit a {RoleRevoked} event.\\n     */\\n    function renounceRole(bytes32 role, address callerConfirmation) public virtual {\\n        if (callerConfirmation != _msgSender()) {\\n            revert AccessControlBadConfirmation();\\n        }\\n\\n        _revokeRole(role, callerConfirmation);\\n    }\\n\\n    /**\\n     * @dev Sets `adminRole` as ``role``'s admin role.\\n     *\\n     * Emits a {RoleAdminChanged} event.\\n     */\\n    function _setRoleAdmin(bytes32 role, bytes32 adminRole) internal virtual {\\n        bytes32 previousAdminRole = getRoleAdmin(role);\\n        _roles[role].adminRole = adminRole;\\n        emit RoleAdminChanged(role, previousAdminRole, adminRole);\\n    }\\n\\n    /**\\n     * @dev Attempts to grant `role` to `account` and returns a boolean indicating if `role` was granted.\\n     *\\n     * Internal function without access restriction.\\n     *\\n     * May emit a {RoleGranted} event.\\n     */\\n    function _grantRole(bytes32 role, address account) internal virtual returns (bool) {\\n        if (!hasRole(role, account)) {\\n            _roles[role].hasRole[account] = true;\\n            emit RoleGranted(role, account, _msgSender());\\n            return true;\\n        } else {\\n            return false;\\n        }\\n    }\\n\\n    /**\\n     * @dev Attempts to revoke `role` from `account` and returns a boolean indicating if `role` was revoked.\\n     *\\n     * Internal function without access restriction.\\n     *\\n     * May emit a {RoleRevoked} event.\\n     */\\n    function _revokeRole(bytes32 role, address account) internal virtual returns (bool) {\\n        if (hasRole(role, account)) {\\n            _roles[role].hasRole[account] = false;\\n            emit RoleRevoked(role, account, _msgSender());\\n            return true;\\n        } else {\\n            return false;\\n        }\\n    }\\n}\\n\",\"keccak256\":\"0x1a6b4f6b7798ab80929d491b89d5427a9b3338c0fd1acd0ba325f69c6f1646af\",\"license\":\"MIT\"},\"@openzeppelin/contracts/access/IAccessControl.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.4.0) (access/IAccessControl.sol)\\n\\npragma solidity >=0.8.4;\\n\\n/**\\n * @dev External interface of AccessControl declared to support ERC-165 detection.\\n */\\ninterface IAccessControl {\\n    /**\\n     * @dev The `account` is missing a role.\\n     */\\n    error AccessControlUnauthorizedAccount(address account, bytes32 neededRole);\\n\\n    /**\\n     * @dev The caller of a function is not the expected one.\\n     *\\n     * NOTE: Don't confuse with {AccessControlUnauthorizedAccount}.\\n     */\\n    error AccessControlBadConfirmation();\\n\\n    /**\\n     * @dev Emitted when `newAdminRole` is set as ``role``'s admin role, replacing `previousAdminRole`\\n     *\\n     * `DEFAULT_ADMIN_ROLE` is the starting admin for all roles, despite\\n     * {RoleAdminChanged} not being emitted to signal this.\\n     */\\n    event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole);\\n\\n    /**\\n     * @dev Emitted when `account` is granted `role`.\\n     *\\n     * `sender` is the account that originated the contract call. This account bears the admin role (for the granted role).\\n     * Expected in cases where the role was granted using the internal {AccessControl-_grantRole}.\\n     */\\n    event RoleGranted(bytes32 indexed role, address indexed account, address indexed sender);\\n\\n    /**\\n     * @dev Emitted when `account` is revoked `role`.\\n     *\\n     * `sender` is the account that originated the contract call:\\n     *   - if using `revokeRole`, it is the admin role bearer\\n     *   - if using `renounceRole`, it is the role bearer (i.e. `account`)\\n     */\\n    event RoleRevoked(bytes32 indexed role, address indexed account, address indexed sender);\\n\\n    /**\\n     * @dev Returns `true` if `account` has been granted `role`.\\n     */\\n    function hasRole(bytes32 role, address account) external view returns (bool);\\n\\n    /**\\n     * @dev Returns the admin role that controls `role`. See {grantRole} and\\n     * {revokeRole}.\\n     *\\n     * To change a role's admin, use {AccessControl-_setRoleAdmin}.\\n     */\\n    function getRoleAdmin(bytes32 role) external view returns (bytes32);\\n\\n    /**\\n     * @dev Grants `role` to `account`.\\n     *\\n     * If `account` had not been already granted `role`, emits a {RoleGranted}\\n     * event.\\n     *\\n     * Requirements:\\n     *\\n     * - the caller must have ``role``'s admin role.\\n     */\\n    function grantRole(bytes32 role, address account) external;\\n\\n    /**\\n     * @dev Revokes `role` from `account`.\\n     *\\n     * If `account` had been granted `role`, emits a {RoleRevoked} event.\\n     *\\n     * Requirements:\\n     *\\n     * - the caller must have ``role``'s admin role.\\n     */\\n    function revokeRole(bytes32 role, address account) external;\\n\\n    /**\\n     * @dev Revokes `role` from the calling account.\\n     *\\n     * Roles are often managed via {grantRole} and {revokeRole}: this function's\\n     * purpose is to provide a mechanism for accounts to lose their privileges\\n     * if they are compromised (such as when a trusted device is misplaced).\\n     *\\n     * If the calling account had been granted `role`, emits a {RoleRevoked}\\n     * event.\\n     *\\n     * Requirements:\\n     *\\n     * - the caller must be `callerConfirmation`.\\n     */\\n    function renounceRole(bytes32 role, address callerConfirmation) external;\\n}\\n\",\"keccak256\":\"0xbff9f59c84e5337689161ce7641c0ef8e872d6a7536fbc1f5133f128887aba3c\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Context.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.1) (utils/Context.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Provides information about the current execution context, including the\\n * sender of the transaction and its data. While these are generally available\\n * via msg.sender and msg.data, they should not be accessed in such a direct\\n * manner, since when dealing with meta-transactions the account sending and\\n * paying for execution may not be the actual sender (as far as an application\\n * is concerned).\\n *\\n * This contract is only required for intermediate, library-like contracts.\\n */\\nabstract contract Context {\\n    function _msgSender() internal view virtual returns (address) {\\n        return msg.sender;\\n    }\\n\\n    function _msgData() internal view virtual returns (bytes calldata) {\\n        return msg.data;\\n    }\\n\\n    function _contextSuffixLength() internal view virtual returns (uint256) {\\n        return 0;\\n    }\\n}\\n\",\"keccak256\":\"0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Pausable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.3.0) (utils/Pausable.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Context} from \\\"../utils/Context.sol\\\";\\n\\n/**\\n * @dev Contract module which allows children to implement an emergency stop\\n * mechanism that can be triggered by an authorized account.\\n *\\n * This module is used through inheritance. It will make available the\\n * modifiers `whenNotPaused` and `whenPaused`, which can be applied to\\n * the functions of your contract. Note that they will not be pausable by\\n * simply including this module, only once the modifiers are put in place.\\n */\\nabstract contract Pausable is Context {\\n    bool private _paused;\\n\\n    /**\\n     * @dev Emitted when the pause is triggered by `account`.\\n     */\\n    event Paused(address account);\\n\\n    /**\\n     * @dev Emitted when the pause is lifted by `account`.\\n     */\\n    event Unpaused(address account);\\n\\n    /**\\n     * @dev The operation failed because the contract is paused.\\n     */\\n    error EnforcedPause();\\n\\n    /**\\n     * @dev The operation failed because the contract is not paused.\\n     */\\n    error ExpectedPause();\\n\\n    /**\\n     * @dev Modifier to make a function callable only when the contract is not paused.\\n     *\\n     * Requirements:\\n     *\\n     * - The contract must not be paused.\\n     */\\n    modifier whenNotPaused() {\\n        _requireNotPaused();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Modifier to make a function callable only when the contract is paused.\\n     *\\n     * Requirements:\\n     *\\n     * - The contract must be paused.\\n     */\\n    modifier whenPaused() {\\n        _requirePaused();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Returns true if the contract is paused, and false otherwise.\\n     */\\n    function paused() public view virtual returns (bool) {\\n        return _paused;\\n    }\\n\\n    /**\\n     * @dev Throws if the contract is paused.\\n     */\\n    function _requireNotPaused() internal view virtual {\\n        if (paused()) {\\n            revert EnforcedPause();\\n        }\\n    }\\n\\n    /**\\n     * @dev Throws if the contract is not paused.\\n     */\\n    function _requirePaused() internal view virtual {\\n        if (!paused()) {\\n            revert ExpectedPause();\\n        }\\n    }\\n\\n    /**\\n     * @dev Triggers stopped state.\\n     *\\n     * Requirements:\\n     *\\n     * - The contract must not be paused.\\n     */\\n    function _pause() internal virtual whenNotPaused {\\n        _paused = true;\\n        emit Paused(_msgSender());\\n    }\\n\\n    /**\\n     * @dev Returns to normal state.\\n     *\\n     * Requirements:\\n     *\\n     * - The contract must be paused.\\n     */\\n    function _unpause() internal virtual whenPaused {\\n        _paused = false;\\n        emit Unpaused(_msgSender());\\n    }\\n}\\n\",\"keccak256\":\"0xdb484371dfbb848cb6f5d70464e9ac9b2900e4164ead76bbce4fef0b44bcc68f\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/introspection/ERC165.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.4.0) (utils/introspection/ERC165.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {IERC165} from \\\"./IERC165.sol\\\";\\n\\n/**\\n * @dev Implementation of the {IERC165} interface.\\n *\\n * Contracts that want to implement ERC-165 should inherit from this contract and override {supportsInterface} to check\\n * for the additional interface id that will be supported. For example:\\n *\\n * ```solidity\\n * function supportsInterface(bytes4 interfaceId) public view virtual override returns (bool) {\\n *     return interfaceId == type(MyInterface).interfaceId || super.supportsInterface(interfaceId);\\n * }\\n * ```\\n */\\nabstract contract ERC165 is IERC165 {\\n    /// @inheritdoc IERC165\\n    function supportsInterface(bytes4 interfaceId) public view virtual returns (bool) {\\n        return interfaceId == type(IERC165).interfaceId;\\n    }\\n}\\n\",\"keccak256\":\"0x2d9dc2fe26180f74c11c13663647d38e259e45f95eb88f57b61d2160b0109d3e\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/introspection/IERC165.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.4.0) (utils/introspection/IERC165.sol)\\n\\npragma solidity >=0.4.16;\\n\\n/**\\n * @dev Interface of the ERC-165 standard, as defined in the\\n * https://eips.ethereum.org/EIPS/eip-165[ERC].\\n *\\n * Implementers can declare support of contract interfaces, which can then be\\n * queried by others ({ERC165Checker}).\\n *\\n * For an implementation, see {ERC165}.\\n */\\ninterface IERC165 {\\n    /**\\n     * @dev Returns true if this contract implements the interface defined by\\n     * `interfaceId`. See the corresponding\\n     * https://eips.ethereum.org/EIPS/eip-165#how-interfaces-are-identified[ERC section]\\n     * to learn more about how these ids are created.\\n     *\\n     * This function call must use less than 30 000 gas.\\n     */\\n    function supportsInterface(bytes4 interfaceId) external view returns (bool);\\n}\\n\",\"keccak256\":\"0x8891738ffe910f0cf2da09566928589bf5d63f4524dd734fd9cedbac3274dd5c\",\"license\":\"MIT\"},\"contracts/VeriCredRegistry.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.20;\\n\\nimport \\\"@openzeppelin/contracts/access/AccessControl.sol\\\";\\nimport \\\"@openzeppelin/contracts/utils/Pausable.sol\\\";\\n\\n/**\\n * @title VeriCredRegistry\\n * @dev Registry contract for managing approved credential issuers and verification standards\\n * @notice This contract maintains a whitelist of approved educational institutions and certification bodies\\n */\\ncontract VeriCredRegistry is AccessControl, Pausable {\\n\\tbytes32 public constant ADMIN_ROLE = keccak256(\\\"ADMIN_ROLE\\\");\\n\\tbytes32 public constant VERIFIER_ROLE = keccak256(\\\"VERIFIER_ROLE\\\");\\n\\n\\tstruct IssuerInfo {\\n\\t\\tstring name; // Institution/Organization name\\n\\t\\tstring country; // Country of operation\\n\\t\\tstring website; // Official website\\n\\t\\tstring contactEmail; // Contact email\\n\\t\\tbool isVerified; // Verification status\\n\\t\\tbool isActive; // Active status\\n\\t\\tuint256 registrationDate; // Registration timestamp\\n\\t\\tuint256 credentialsIssued; // Number of credentials issued\\n\\t\\tstring[] credentialTypes; // Types of credentials this issuer can issue\\n\\t}\\n\\n\\tstruct CredentialType {\\n\\t\\tstring name; // e.g., \\\"Bachelor's Degree\\\", \\\"AWS Certification\\\"\\n\\t\\tstring category; // e.g., \\\"Education\\\", \\\"Professional\\\", \\\"Skill\\\"\\n\\t\\tstring description; // Description of the credential type\\n\\t\\tbool isActive; // Whether this type is active\\n\\t\\tuint256 createdDate; // Creation timestamp\\n\\t}\\n\\n\\t// Storage\\n\\tmapping(address => IssuerInfo) public issuers;\\n\\tmapping(string => CredentialType) public credentialTypes;\\n\\tmapping(address => mapping(string => bool)) public issuerCredentialTypes; // issuer => credentialType => authorized\\n\\n\\taddress[] public issuerAddresses;\\n\\tstring[] public credentialTypeNames;\\n\\n\\t// Events\\n\\tevent IssuerRegistered(\\n\\t\\taddress indexed issuerAddress,\\n\\t\\tstring name,\\n\\t\\tstring country,\\n\\t\\taddress indexed registeredBy\\n\\t);\\n\\n\\tevent IssuerVerified(\\n\\t\\taddress indexed issuerAddress,\\n\\t\\taddress indexed verifiedBy\\n\\t);\\n\\n\\tevent IssuerStatusChanged(\\n\\t\\taddress indexed issuerAddress,\\n\\t\\tbool isActive,\\n\\t\\taddress indexed changedBy\\n\\t);\\n\\n\\tevent CredentialTypeAdded(\\n\\t\\tstring typeName,\\n\\t\\tstring category,\\n\\t\\taddress indexed addedBy\\n\\t);\\n\\n\\tevent IssuerAuthorizedForCredentialType(\\n\\t\\taddress indexed issuerAddress,\\n\\t\\tstring credentialType,\\n\\t\\taddress indexed authorizedBy\\n\\t);\\n\\n\\t/**\\n\\t * @dev Constructor\\n\\t * @param initialAdmin Address that will receive admin role\\n\\t */\\n\\tconstructor(address initialAdmin) {\\n\\t\\trequire(initialAdmin != address(0), \\\"Invalid admin address\\\");\\n\\n\\t\\t_grantRole(DEFAULT_ADMIN_ROLE, initialAdmin);\\n\\t\\t_grantRole(ADMIN_ROLE, initialAdmin);\\n\\t\\t_grantRole(VERIFIER_ROLE, initialAdmin);\\n\\n\\t\\t// Add default credential types\\n\\t\\t_addCredentialType(\\n\\t\\t\\t\\\"Bachelor Degree\\\",\\n\\t\\t\\t\\\"Education\\\",\\n\\t\\t\\t\\\"Undergraduate degree from accredited institution\\\"\\n\\t\\t);\\n\\t\\t_addCredentialType(\\n\\t\\t\\t\\\"Master Degree\\\",\\n\\t\\t\\t\\\"Education\\\",\\n\\t\\t\\t\\\"Graduate degree from accredited institution\\\"\\n\\t\\t);\\n\\t\\t_addCredentialType(\\n\\t\\t\\t\\\"PhD\\\",\\n\\t\\t\\t\\\"Education\\\",\\n\\t\\t\\t\\\"Doctoral degree from accredited institution\\\"\\n\\t\\t);\\n\\t\\t_addCredentialType(\\n\\t\\t\\t\\\"Professional Certificate\\\",\\n\\t\\t\\t\\\"Professional\\\",\\n\\t\\t\\t\\\"Industry-recognized professional certification\\\"\\n\\t\\t);\\n\\t\\t_addCredentialType(\\n\\t\\t\\t\\\"Skill Badge\\\",\\n\\t\\t\\t\\\"Skill\\\",\\n\\t\\t\\t\\\"Specific skill verification badge\\\"\\n\\t\\t);\\n\\t\\t_addCredentialType(\\n\\t\\t\\t\\\"Course Completion\\\",\\n\\t\\t\\t\\\"Education\\\",\\n\\t\\t\\t\\\"Completion certificate for specific courses\\\"\\n\\t\\t);\\n\\t}\\n\\n\\t/**\\n\\t * @dev Register a new issuer\\n\\t * @param issuerAddress Address of the issuer\\n\\t * @param name Institution/Organization name\\n\\t * @param country Country of operation\\n\\t * @param website Official website\\n\\t * @param contactEmail Contact email\\n\\t */\\n\\tfunction registerIssuer(\\n\\t\\taddress issuerAddress,\\n\\t\\tstring memory name,\\n\\t\\tstring memory country,\\n\\t\\tstring memory website,\\n\\t\\tstring memory contactEmail\\n\\t) external onlyRole(ADMIN_ROLE) whenNotPaused {\\n\\t\\trequire(issuerAddress != address(0), \\\"Invalid issuer address\\\");\\n\\t\\trequire(bytes(name).length > 0, \\\"Name required\\\");\\n\\t\\trequire(bytes(country).length > 0, \\\"Country required\\\");\\n\\t\\trequire(!issuers[issuerAddress].isActive, \\\"Issuer already registered\\\");\\n\\n\\t\\tissuers[issuerAddress] = IssuerInfo({\\n\\t\\t\\tname: name,\\n\\t\\t\\tcountry: country,\\n\\t\\t\\twebsite: website,\\n\\t\\t\\tcontactEmail: contactEmail,\\n\\t\\t\\tisVerified: false,\\n\\t\\t\\tisActive: true,\\n\\t\\t\\tregistrationDate: block.timestamp,\\n\\t\\t\\tcredentialsIssued: 0,\\n\\t\\t\\tcredentialTypes: new string[](0)\\n\\t\\t});\\n\\n\\t\\tissuerAddresses.push(issuerAddress);\\n\\n\\t\\temit IssuerRegistered(issuerAddress, name, country, msg.sender);\\n\\t}\\n\\n\\t/**\\n\\t * @dev Verify an issuer (mark as verified after due diligence)\\n\\t * @param issuerAddress Address of the issuer to verify\\n\\t */\\n\\tfunction verifyIssuer(\\n\\t\\taddress issuerAddress\\n\\t) external onlyRole(VERIFIER_ROLE) whenNotPaused {\\n\\t\\trequire(issuers[issuerAddress].isActive, \\\"Issuer not registered\\\");\\n\\t\\trequire(!issuers[issuerAddress].isVerified, \\\"Issuer already verified\\\");\\n\\n\\t\\tissuers[issuerAddress].isVerified = true;\\n\\n\\t\\temit IssuerVerified(issuerAddress, msg.sender);\\n\\t}\\n\\n\\t/**\\n\\t * @dev Change issuer status (activate/deactivate)\\n\\t * @param issuerAddress Address of the issuer\\n\\t * @param isActive New status\\n\\t */\\n\\tfunction setIssuerStatus(\\n\\t\\taddress issuerAddress,\\n\\t\\tbool isActive\\n\\t) external onlyRole(ADMIN_ROLE) whenNotPaused {\\n\\t\\trequire(\\n\\t\\t\\tissuers[issuerAddress].registrationDate > 0,\\n\\t\\t\\t\\\"Issuer not registered\\\"\\n\\t\\t);\\n\\n\\t\\tissuers[issuerAddress].isActive = isActive;\\n\\n\\t\\temit IssuerStatusChanged(issuerAddress, isActive, msg.sender);\\n\\t}\\n\\n\\t/**\\n\\t * @dev Add a new credential type\\n\\t * @param typeName Name of the credential type\\n\\t * @param category Category of the credential\\n\\t * @param description Description of the credential type\\n\\t */\\n\\tfunction addCredentialType(\\n\\t\\tstring memory typeName,\\n\\t\\tstring memory category,\\n\\t\\tstring memory description\\n\\t) external onlyRole(ADMIN_ROLE) whenNotPaused {\\n\\t\\t_addCredentialType(typeName, category, description);\\n\\t}\\n\\n\\t/**\\n\\t * @dev Internal function to add credential type\\n\\t */\\n\\tfunction _addCredentialType(\\n\\t\\tstring memory typeName,\\n\\t\\tstring memory category,\\n\\t\\tstring memory description\\n\\t) internal {\\n\\t\\trequire(bytes(typeName).length > 0, \\\"Type name required\\\");\\n\\t\\trequire(bytes(category).length > 0, \\\"Category required\\\");\\n\\t\\trequire(\\n\\t\\t\\t!credentialTypes[typeName].isActive,\\n\\t\\t\\t\\\"Credential type already exists\\\"\\n\\t\\t);\\n\\n\\t\\tcredentialTypes[typeName] = CredentialType({\\n\\t\\t\\tname: typeName,\\n\\t\\t\\tcategory: category,\\n\\t\\t\\tdescription: description,\\n\\t\\t\\tisActive: true,\\n\\t\\t\\tcreatedDate: block.timestamp\\n\\t\\t});\\n\\n\\t\\tcredentialTypeNames.push(typeName);\\n\\n\\t\\temit CredentialTypeAdded(typeName, category, msg.sender);\\n\\t}\\n\\n\\t/**\\n\\t * @dev Authorize an issuer to issue a specific credential type\\n\\t * @param issuerAddress Address of the issuer\\n\\t * @param credentialType Type of credential to authorize\\n\\t */\\n\\tfunction authorizeIssuerForCredentialType(\\n\\t\\taddress issuerAddress,\\n\\t\\tstring memory credentialType\\n\\t) external onlyRole(ADMIN_ROLE) whenNotPaused {\\n\\t\\trequire(issuers[issuerAddress].isActive, \\\"Issuer not active\\\");\\n\\t\\trequire(issuers[issuerAddress].isVerified, \\\"Issuer not verified\\\");\\n\\t\\trequire(\\n\\t\\t\\tcredentialTypes[credentialType].isActive,\\n\\t\\t\\t\\\"Invalid credential type\\\"\\n\\t\\t);\\n\\t\\trequire(\\n\\t\\t\\t!issuerCredentialTypes[issuerAddress][credentialType],\\n\\t\\t\\t\\\"Already authorized\\\"\\n\\t\\t);\\n\\n\\t\\tissuerCredentialTypes[issuerAddress][credentialType] = true;\\n\\t\\tissuers[issuerAddress].credentialTypes.push(credentialType);\\n\\n\\t\\temit IssuerAuthorizedForCredentialType(\\n\\t\\t\\tissuerAddress,\\n\\t\\t\\tcredentialType,\\n\\t\\t\\tmsg.sender\\n\\t\\t);\\n\\t}\\n\\n\\t/**\\n\\t * @dev Check if an issuer is authorized to issue a specific credential type\\n\\t * @param issuerAddress Address of the issuer\\n\\t * @param credentialType Type of credential\\n\\t * @return authorized Whether the issuer is authorized\\n\\t */\\n\\tfunction isIssuerAuthorized(\\n\\t\\taddress issuerAddress,\\n\\t\\tstring memory credentialType\\n\\t) external view returns (bool authorized) {\\n\\t\\treturn\\n\\t\\t\\tissuers[issuerAddress].isActive &&\\n\\t\\t\\tissuers[issuerAddress].isVerified &&\\n\\t\\t\\tissuerCredentialTypes[issuerAddress][credentialType];\\n\\t}\\n\\n\\t/**\\n\\t * @dev Get issuer information\\n\\t * @param issuerAddress Address of the issuer\\n\\t * @return issuerInfo Complete issuer information\\n\\t */\\n\\tfunction getIssuerInfo(\\n\\t\\taddress issuerAddress\\n\\t) external view returns (IssuerInfo memory issuerInfo) {\\n\\t\\treturn issuers[issuerAddress];\\n\\t}\\n\\n\\t/**\\n\\t * @dev Get all authorized credential types for an issuer\\n\\t * @param issuerAddress Address of the issuer\\n\\t * @return credentialTypes Array of authorized credential types\\n\\t */\\n\\tfunction getIssuerCredentialTypes(\\n\\t\\taddress issuerAddress\\n\\t) external view returns (string[] memory) {\\n\\t\\treturn issuers[issuerAddress].credentialTypes;\\n\\t}\\n\\n\\t/**\\n\\t * @dev Get all registered issuers\\n\\t * @return addresses Array of issuer addresses\\n\\t */\\n\\tfunction getAllIssuers()\\n\\t\\texternal\\n\\t\\tview\\n\\t\\treturns (address[] memory addresses)\\n\\t{\\n\\t\\treturn issuerAddresses;\\n\\t}\\n\\n\\t/**\\n\\t * @dev Get all available credential types\\n\\t * @return types Array of credential type names\\n\\t */\\n\\tfunction getAllCredentialTypes()\\n\\t\\texternal\\n\\t\\tview\\n\\t\\treturns (string[] memory types)\\n\\t{\\n\\t\\treturn credentialTypeNames;\\n\\t}\\n\\n\\t/**\\n\\t * @dev Get verified issuers only\\n\\t * @return verifiedIssuers Array of verified issuer addresses\\n\\t */\\n\\tfunction getVerifiedIssuers()\\n\\t\\texternal\\n\\t\\tview\\n\\t\\treturns (address[] memory verifiedIssuers)\\n\\t{\\n\\t\\tuint256 verifiedCount = 0;\\n\\n\\t\\t// Count verified issuers\\n\\t\\tfor (uint256 i = 0; i < issuerAddresses.length; i++) {\\n\\t\\t\\tif (\\n\\t\\t\\t\\tissuers[issuerAddresses[i]].isVerified &&\\n\\t\\t\\t\\tissuers[issuerAddresses[i]].isActive\\n\\t\\t\\t) {\\n\\t\\t\\t\\tverifiedCount++;\\n\\t\\t\\t}\\n\\t\\t}\\n\\n\\t\\t// Create array of verified issuers\\n\\t\\tverifiedIssuers = new address[](verifiedCount);\\n\\t\\tuint256 currentIndex = 0;\\n\\n\\t\\tfor (uint256 i = 0; i < issuerAddresses.length; i++) {\\n\\t\\t\\tif (\\n\\t\\t\\t\\tissuers[issuerAddresses[i]].isVerified &&\\n\\t\\t\\t\\tissuers[issuerAddresses[i]].isActive\\n\\t\\t\\t) {\\n\\t\\t\\t\\tverifiedIssuers[currentIndex] = issuerAddresses[i];\\n\\t\\t\\t\\tcurrentIndex++;\\n\\t\\t\\t}\\n\\t\\t}\\n\\n\\t\\treturn verifiedIssuers;\\n\\t}\\n\\n\\t/**\\n\\t * @dev Increment credential count for an issuer (called by VeriCredNFT contract)\\n\\t * @param issuerAddress Address of the issuer\\n\\t */\\n\\tfunction incrementCredentialCount(address issuerAddress) external {\\n\\t\\trequire(issuers[issuerAddress].isActive, \\\"Issuer not active\\\");\\n\\t\\tissuers[issuerAddress].credentialsIssued++;\\n\\t}\\n\\n\\t/**\\n\\t * @dev Emergency pause\\n\\t */\\n\\tfunction pause() external onlyRole(ADMIN_ROLE) {\\n\\t\\t_pause();\\n\\t}\\n\\n\\t/**\\n\\t * @dev Unpause\\n\\t */\\n\\tfunction unpause() external onlyRole(ADMIN_ROLE) {\\n\\t\\t_unpause();\\n\\t}\\n}\\n\",\"keccak256\":\"0x7f617e3e39feca8bc122d0e150332117e2c0f085eed98a4d3c25bcee06dd99f4\",\"license\":\"MIT\"}},\"version\":1}",
+  "bytecode": "0x60806040523480156200001157600080fd5b50604051620033c5380380620033c583398101604081905262000034916200067c565b6001600160a01b038116620000905760405162461bcd60e51b815260206004820152601560248201527f496e76616c69642061646d696e2061646472657373000000000000000000000060448201526064015b60405180910390fd5b6200009d60008262000390565b50620000ca7fa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c217758262000390565b50620000f77f0ce23c3e399818cfee81a7ab0880f714e53d7672b08df0fa62f2843416e1ea098262000390565b50620001666040518060400160405280600f81526020016e42616368656c6f722044656772656560881b8152506040518060400160405280600981526020016822b23ab1b0ba34b7b760b91b81525060405180606001604052806030815260200162003374603091396200043f565b620001d26040518060400160405280600d81526020016c4d61737465722044656772656560981b8152506040518060400160405280600981526020016822b23ab1b0ba34b7b760b91b8152506040518060600160405280602b8152602001620032f0602b91396200043f565b6200023460405180604001604052806003815260200162141a1160ea1b8152506040518060400160405280600981526020016822b23ab1b0ba34b7b760b91b8152506040518060600160405280602b815260200162003349602b91396200043f565b620002b36040518060400160405280601881526020017f50726f66657373696f6e616c20436572746966696361746500000000000000008152506040518060400160405280600c81526020016b141c9bd9995cdcda5bdb985b60a21b8152506040518060600160405280602e81526020016200331b602e91396200043f565b620003196040518060400160405280600b81526020016a536b696c6c20426164676560a81b8152506040518060400160405280600581526020016414dada5b1b60da1b815250604051806060016040528060218152602001620033a4602191396200043f565b620003896040518060400160405280601181526020017021b7bab939b29021b7b6b83632ba34b7b760791b8152506040518060400160405280600981526020016822b23ab1b0ba34b7b760b91b8152506040518060600160405280602b8152602001620032c5602b91396200043f565b50620008c3565b6000828152602081815260408083206001600160a01b038516845290915281205460ff1662000435576000838152602081815260408083206001600160a01b03861684529091529020805460ff19166001179055620003ec3390565b6001600160a01b0316826001600160a01b0316847f2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d60405160405180910390a450600162000439565b5060005b92915050565b6000835111620004875760405162461bcd60e51b8152602060048201526012602482015271151e5c19481b985b59481c995c5d5a5c995960721b604482015260640162000087565b6000825111620004ce5760405162461bcd60e51b815260206004820152601160248201527010d85d1959dbdc9e481c995c5d5a5c9959607a1b604482015260640162000087565b600383604051620004e09190620006d4565b9081526040519081900360200190206003015460ff1615620005455760405162461bcd60e51b815260206004820152601e60248201527f43726564656e7469616c207479706520616c7265616479206578697374730000604482015260640162000087565b6040518060a0016040528084815260200183815260200182815260200160011515815260200142815250600384604051620005819190620006d4565b90815260405190819003602001902081518190620005a0908262000797565b5060208201516001820190620005b7908262000797565b5060408201516002820190620005ce908262000797565b50606082015160038201805460ff1916911515919091179055608090910151600490910155600680546001810182556000919091527ff652222313e28459528d920b65115c16c04f3efc82aaedc97be59f3f377c0d3f0162000631848262000797565b50336001600160a01b03167f5a807d8d89030f8aab12598a6d14043db0b4ff3854a3aa68efb66d9eeb6d24ce84846040516200066f92919062000891565b60405180910390a2505050565b6000602082840312156200068f57600080fd5b81516001600160a01b0381168114620006a757600080fd5b9392505050565b60005b83811015620006cb578181015183820152602001620006b1565b50506000910152565b60008251620006e8818460208701620006ae565b9190910192915050565b634e487b7160e01b600052604160045260246000fd5b600181811c908216806200071d57607f821691505b6020821081036200073e57634e487b7160e01b600052602260045260246000fd5b50919050565b601f8211156200079257600081815260208120601f850160051c810160208610156200076d5750805b601f850160051c820191505b818110156200078e5782815560010162000779565b5050505b505050565b81516001600160401b03811115620007b357620007b3620006f2565b620007cb81620007c4845462000708565b8462000744565b602080601f831160018114620008035760008415620007ea5750858301515b600019600386901b1c1916600185901b1785556200078e565b600085815260208120601f198616915b82811015620008345788860151825594840194600190910190840162000813565b5085821015620008535787850151600019600388901b60f8161c191681555b5050505050600190811b01905550565b600081518084526200087d816020860160208601620006ae565b601f01601f19169290920160200192915050565b604081526000620008a6604083018562000863565b8281036020840152620008ba818562000863565b95945050505050565b6129f280620008d36000396000f3fe608060405234801561001057600080fd5b50600436106101cf5760003560e01c80635e9aab701161010457806391d14854116100a2578063cc13abbe11610071578063cc13abbe14610439578063d547741f1461044c578063df3598051461045f578063e7705db61461047257600080fd5b806391d14854146103f8578063947651ac1461040b578063a217fddf1461041e578063c1e481e31461042657600080fd5b806375b238fc116100de57806375b238fc146103785780637f8786311461038d5780638456cb59146103cc57806390cc1d71146103d457600080fd5b80635e9aab701461033d57806360c000d41461035d5780637443f7071461037057600080fd5b806336568abe116101715780634afd74551161014b5780634afd7455146103045780634b2bac3f146103175780634c32c35c1461032a5780635c975abb1461033257600080fd5b806336568abe146102c257806338a7543e146102d55780633f4ba83a146102fc57600080fd5b806316510b7a116101ad57806316510b7a1461023c578063248a9ca3146102515780632f2ff15d146102825780632fad59911461029757600080fd5b806301ffc9a7146101d457806307a585d0146101fc5780630d86acbb1461021c575b600080fd5b6101e76101e236600461216f565b610499565b60405190151581526020015b60405180910390f35b61020f61020a366004612199565b6104d0565b6040516101f39190612202565b61022f61022a366004612231565b61057c565b6040516101f3919061224c565b61024461066e565b6040516101f391906122ae565b61027461025f366004612199565b60009081526020819052604090206001015490565b6040519081526020016101f3565b6102956102903660046122fb565b6108a1565b005b6102aa6102a5366004612199565b6108cc565b6040516001600160a01b0390911681526020016101f3565b6102956102d03660046122fb565b6108f6565b6102e86102e3366004612231565b61092e565b6040516101f3989796959493929190612327565b610295610b95565b610295610312366004612231565b610bb8565b610295610325366004612442565b610c50565b610244610f7c565b60015460ff166101e7565b61035061034b366004612231565b610fde565b6040516101f39190612555565b61029561036b366004612231565b6113b6565b61022f61150e565b61027460008051602061299d83398151915281565b6101e761039b366004612630565b6004602090815260009283526040909220815180830184018051928152908401929093019190912091525460ff1681565b6102956115e7565b6103e76103e236600461267e565b611607565b6040516101f39594939291906126bb565b6101e76104063660046122fb565b6117dc565b6101e7610419366004612630565b611805565b610274600081565b610295610434366004612709565b611899565b610295610447366004612630565b61198b565b61029561045a3660046122fb565b611c1f565b61029561046d366004612745565b611c44565b6102747f0ce23c3e399818cfee81a7ab0880f714e53d7672b08df0fa62f2843416e1ea0981565b60006001600160e01b03198216637965db0b60e01b14806104ca57506301ffc9a760e01b6001600160e01b03198316145b92915050565b600681815481106104e057600080fd5b9060005260206000200160009150905080546104fb906127cd565b80601f0160208091040260200160405190810160405280929190818152602001828054610527906127cd565b80156105745780601f1061054957610100808354040283529160200191610574565b820191906000526020600020905b81548152906001019060200180831161055757829003601f168201915b505050505081565b6001600160a01b0381166000908152600260209081526040808320600701805482518185028101850190935280835260609492939192909184015b828210156106635783829060005260206000200180546105d6906127cd565b80601f0160208091040260200160405190810160405280929190818152602001828054610602906127cd565b801561064f5780601f106106245761010080835404028352916020019161064f565b820191906000526020600020905b81548152906001019060200180831161063257829003601f168201915b5050505050815260200190600101906105b7565b505050509050919050565b60606000805b60055481101561073557600260006005838154811061069557610695612807565b60009182526020808320909101546001600160a01b0316835282019290925260400190206004015460ff168015610710575060026000600583815481106106de576106de612807565b60009182526020808320909101546001600160a01b0316835282019290925260400190206004015460ff610100909104165b15610723578161071f8161281d565b9250505b8061072d8161281d565b915050610674565b508067ffffffffffffffff81111561074f5761074f61239f565b604051908082528060200260200182016040528015610778578160200160208202803683370190505b5091506000805b60055481101561089b5760026000600583815481106107a0576107a0612807565b60009182526020808320909101546001600160a01b0316835282019290925260400190206004015460ff16801561081b575060026000600583815481106107e9576107e9612807565b60009182526020808320909101546001600160a01b0316835282019290925260400190206004015460ff610100909104165b15610889576005818154811061083357610833612807565b9060005260206000200160009054906101000a90046001600160a01b031684838151811061086357610863612807565b6001600160a01b0390921660209283029190910190910152816108858161281d565b9250505b806108938161281d565b91505061077f565b50505090565b6000828152602081905260409020600101546108bc81611c6f565b6108c68383611c79565b50505050565b600581815481106108dc57600080fd5b6000918252602090912001546001600160a01b0316905081565b6001600160a01b038116331461091f5760405163334bd91960e11b815260040160405180910390fd5b6109298282611d0b565b505050565b600260205260009081526040902080548190610949906127cd565b80601f0160208091040260200160405190810160405280929190818152602001828054610975906127cd565b80156109c25780601f10610997576101008083540402835291602001916109c2565b820191906000526020600020905b8154815290600101906020018083116109a557829003601f168201915b5050505050908060010180546109d7906127cd565b80601f0160208091040260200160405190810160405280929190818152602001828054610a03906127cd565b8015610a505780601f10610a2557610100808354040283529160200191610a50565b820191906000526020600020905b815481529060010190602001808311610a3357829003601f168201915b505050505090806002018054610a65906127cd565b80601f0160208091040260200160405190810160405280929190818152602001828054610a91906127cd565b8015610ade5780601f10610ab357610100808354040283529160200191610ade565b820191906000526020600020905b815481529060010190602001808311610ac157829003601f168201915b505050505090806003018054610af3906127cd565b80601f0160208091040260200160405190810160405280929190818152602001828054610b1f906127cd565b8015610b6c5780601f10610b4157610100808354040283529160200191610b6c565b820191906000526020600020905b815481529060010190602001808311610b4f57829003601f168201915b50505060048401546005850154600690950154939460ff80831695610100909304169350915088565b60008051602061299d833981519152610bad81611c6f565b610bb5611d76565b50565b6001600160a01b038116600090815260026020526040902060040154610100900460ff16610c215760405162461bcd60e51b8152602060048201526011602482015270497373756572206e6f742061637469766560781b60448201526064015b60405180910390fd5b6001600160a01b0381166000908152600260205260408120600601805491610c488361281d565b919050555050565b60008051602061299d833981519152610c6881611c6f565b610c70611dc8565b6001600160a01b038616610cbf5760405162461bcd60e51b8152602060048201526016602482015275496e76616c696420697373756572206164647265737360501b6044820152606401610c18565b6000855111610d005760405162461bcd60e51b815260206004820152600d60248201526c13985b59481c995c5d5a5c9959609a1b6044820152606401610c18565b6000845111610d445760405162461bcd60e51b815260206004820152601060248201526f10dbdd5b9d1c9e481c995c5d5a5c995960821b6044820152606401610c18565b6001600160a01b038616600090815260026020526040902060040154610100900460ff1615610db55760405162461bcd60e51b815260206004820152601960248201527f49737375657220616c72656164792072656769737465726564000000000000006044820152606401610c18565b6040805161012081018252868152602080820187905281830186905260608201859052600060808301819052600160a08401524260c084015260e083018190528351818152918201909352909161010083019190610e23565b6060815260200190600190039081610e0e5790505b5090526001600160a01b038716600090815260026020526040902081518190610e4c9082612892565b5060208201516001820190610e619082612892565b5060408201516002820190610e769082612892565b5060608201516003820190610e8b9082612892565b50608082015160048201805460a085015161ffff1990911692151561ff00191692909217610100921515830217905560c0830151600583015560e083015160068301558201518051610ee79160078401916020909101906120b2565b5050600580546001810182556000919091527f036b6384b5eca791c62761152d0c79bb0604c104a5fb6f4eb0703f3154bb3db00180546001600160a01b0319166001600160a01b0389169081179091556040513392507fabcddd77d13dca111f108aaf498b9a78479c128abfb48ddca8d2cced21f8f72390610f6c9089908990612952565b60405180910390a3505050505050565b60606005805480602002602001604051908101604052809291908181526020018280548015610fd457602002820191906000526020600020905b81546001600160a01b03168152600190910190602001808311610fb6575b5050505050905090565b611031604051806101200160405280606081526020016060815260200160608152602001606081526020016000151581526020016000151581526020016000815260200160008152602001606081525090565b6001600160a01b0382166000908152600260205260409081902081516101208101909252805482908290611064906127cd565b80601f0160208091040260200160405190810160405280929190818152602001828054611090906127cd565b80156110dd5780601f106110b2576101008083540402835291602001916110dd565b820191906000526020600020905b8154815290600101906020018083116110c057829003601f168201915b505050505081526020016001820180546110f6906127cd565b80601f0160208091040260200160405190810160405280929190818152602001828054611122906127cd565b801561116f5780601f106111445761010080835404028352916020019161116f565b820191906000526020600020905b81548152906001019060200180831161115257829003601f168201915b50505050508152602001600282018054611188906127cd565b80601f01602080910402602001604051908101604052809291908181526020018280546111b4906127cd565b80156112015780601f106111d657610100808354040283529160200191611201565b820191906000526020600020905b8154815290600101906020018083116111e457829003601f168201915b5050505050815260200160038201805461121a906127cd565b80601f0160208091040260200160405190810160405280929190818152602001828054611246906127cd565b80156112935780601f1061126857610100808354040283529160200191611293565b820191906000526020600020905b81548152906001019060200180831161127657829003601f168201915b5050509183525050600482015460ff8082161515602080850191909152610100909204161515604080840191909152600584015460608401526006840154608084015260078401805482518185028101850190935280835260a090940193919290919060009084015b828210156113a857838290600052602060002001805461131b906127cd565b80601f0160208091040260200160405190810160405280929190818152602001828054611347906127cd565b80156113945780601f1061136957610100808354040283529160200191611394565b820191906000526020600020905b81548152906001019060200180831161137757829003601f168201915b5050505050815260200190600101906112fc565b505050915250909392505050565b7f0ce23c3e399818cfee81a7ab0880f714e53d7672b08df0fa62f2843416e1ea096113e081611c6f565b6113e8611dc8565b6001600160a01b038216600090815260026020526040902060040154610100900460ff166114505760405162461bcd60e51b8152602060048201526015602482015274125cdcdd595c881b9bdd081c9959da5cdd195c9959605a1b6044820152606401610c18565b6001600160a01b03821660009081526002602052604090206004015460ff16156114bc5760405162461bcd60e51b815260206004820152601760248201527f49737375657220616c72656164792076657269666965640000000000000000006044820152606401610c18565b6001600160a01b038216600081815260026020526040808220600401805460ff19166001179055513392917f0f2ac3422d2d1defe18540f5c57af61b3166c67bbc3b7f9d260d43d1568299dc91a35050565b60606006805480602002602001604051908101604052809291908181526020016000905b828210156115de578382906000526020600020018054611551906127cd565b80601f016020809104026020016040519081016040528092919081815260200182805461157d906127cd565b80156115ca5780601f1061159f576101008083540402835291602001916115ca565b820191906000526020600020905b8154815290600101906020018083116115ad57829003601f168201915b505050505081526020019060010190611532565b50505050905090565b60008051602061299d8339815191526115ff81611c6f565b610bb5611dee565b805160208183018101805160038252928201919093012091528054819061162d906127cd565b80601f0160208091040260200160405190810160405280929190818152602001828054611659906127cd565b80156116a65780601f1061167b576101008083540402835291602001916116a6565b820191906000526020600020905b81548152906001019060200180831161168957829003601f168201915b5050505050908060010180546116bb906127cd565b80601f01602080910402602001604051908101604052809291908181526020018280546116e7906127cd565b80156117345780601f1061170957610100808354040283529160200191611734565b820191906000526020600020905b81548152906001019060200180831161171757829003601f168201915b505050505090806002018054611749906127cd565b80601f0160208091040260200160405190810160405280929190818152602001828054611775906127cd565b80156117c25780601f10611797576101008083540402835291602001916117c2565b820191906000526020600020905b8154815290600101906020018083116117a557829003601f168201915b505050506003830154600490930154919260ff1691905085565b6000918252602082815260408084206001600160a01b0393909316845291905290205460ff1690565b6001600160a01b038216600090815260026020526040812060040154610100900460ff16801561185057506001600160a01b03831660009081526002602052604090206004015460ff165b801561189257506001600160a01b03831660009081526004602052604090819020905161187e908490612980565b9081526040519081900360200190205460ff165b9392505050565b60008051602061299d8339815191526118b181611c6f565b6118b9611dc8565b6001600160a01b0383166000908152600260205260409020600501546119195760405162461bcd60e51b8152602060048201526015602482015274125cdcdd595c881b9bdd081c9959da5cdd195c9959605a1b6044820152606401610c18565b6001600160a01b0383166000818152600260205260409081902060040180548515156101000261ff0019909116179055513391907ff3761d26aaeb21c2bc561611a4bc18b36ed0785ce274932a77c8f3b74aa702979061197e90861515815260200190565b60405180910390a3505050565b60008051602061299d8339815191526119a381611c6f565b6119ab611dc8565b6001600160a01b038316600090815260026020526040902060040154610100900460ff16611a0f5760405162461bcd60e51b8152602060048201526011602482015270497373756572206e6f742061637469766560781b6044820152606401610c18565b6001600160a01b03831660009081526002602052604090206004015460ff16611a705760405162461bcd60e51b8152602060048201526013602482015272125cdcdd595c881b9bdd081d995c9a599a5959606a1b6044820152606401610c18565b600382604051611a809190612980565b9081526040519081900360200190206003015460ff16611ae25760405162461bcd60e51b815260206004820152601760248201527f496e76616c69642063726564656e7469616c20747970650000000000000000006044820152606401610c18565b6001600160a01b038316600090815260046020526040908190209051611b09908490612980565b9081526040519081900360200190205460ff1615611b5e5760405162461bcd60e51b8152602060048201526012602482015271105b1c9958591e48185d5d1a1bdc9a5e995960721b6044820152606401610c18565b6001600160a01b03831660009081526004602052604090819020905160019190611b89908590612980565b9081526040805160209281900383019020805460ff1916931515939093179092556001600160a01b0385166000908152600282529182206007018054600181018255908352912001611bdb8382612892565b50336001600160a01b0316836001600160a01b03167f1d5a0872161b47688b49840e350c1b57197fd1686454b07c5912d667589ffd168460405161197e9190612202565b600082815260208190526040902060010154611c3a81611c6f565b6108c68383611d0b565b60008051602061299d833981519152611c5c81611c6f565b611c64611dc8565b6108c6848484611e29565b610bb58133612052565b6000611c8583836117dc565b611d03576000838152602081815260408083206001600160a01b03861684529091529020805460ff19166001179055611cbb3390565b6001600160a01b0316826001600160a01b0316847f2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d60405160405180910390a45060016104ca565b5060006104ca565b6000611d1783836117dc565b15611d03576000838152602081815260408083206001600160a01b0386168085529252808320805460ff1916905551339286917ff6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b9190a45060016104ca565b611d7e61208f565b6001805460ff191690557f5db9ee0a495bf2e6ff9c91a7834c1ba4fdd244a5e8aa4e537bd38aeae4b073aa335b6040516001600160a01b03909116815260200160405180910390a1565b60015460ff1615611dec5760405163d93c066560e01b815260040160405180910390fd5b565b611df6611dc8565b6001805460ff1916811790557f62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a25833611dab565b6000835111611e6f5760405162461bcd60e51b8152602060048201526012602482015271151e5c19481b985b59481c995c5d5a5c995960721b6044820152606401610c18565b6000825111611eb45760405162461bcd60e51b815260206004820152601160248201527010d85d1959dbdc9e481c995c5d5a5c9959607a1b6044820152606401610c18565b600383604051611ec49190612980565b9081526040519081900360200190206003015460ff1615611f275760405162461bcd60e51b815260206004820152601e60248201527f43726564656e7469616c207479706520616c72656164792065786973747300006044820152606401610c18565b6040518060a0016040528084815260200183815260200182815260200160011515815260200142815250600384604051611f619190612980565b90815260405190819003602001902081518190611f7e9082612892565b5060208201516001820190611f939082612892565b5060408201516002820190611fa89082612892565b50606082015160038201805460ff1916911515919091179055608090910151600490910155600680546001810182556000919091527ff652222313e28459528d920b65115c16c04f3efc82aaedc97be59f3f377c0d3f016120098482612892565b50336001600160a01b03167f5a807d8d89030f8aab12598a6d14043db0b4ff3854a3aa68efb66d9eeb6d24ce8484604051612045929190612952565b60405180910390a2505050565b61205c82826117dc565b61208b5760405163e2517d3f60e01b81526001600160a01b038216600482015260248101839052604401610c18565b5050565b60015460ff16611dec57604051638dfc202b60e01b815260040160405180910390fd5b8280548282559060005260206000209081019282156120f8579160200282015b828111156120f857825182906120e89082612892565b50916020019190600101906120d2565b50612104929150612108565b5090565b8082111561210457600061211c8282612125565b50600101612108565b508054612131906127cd565b6000825580601f10612141575050565b601f016020900490600052602060002090810190610bb591905b80821115612104576000815560010161215b565b60006020828403121561218157600080fd5b81356001600160e01b03198116811461189257600080fd5b6000602082840312156121ab57600080fd5b5035919050565b60005b838110156121cd5781810151838201526020016121b5565b50506000910152565b600081518084526121ee8160208601602086016121b2565b601f01601f19169290920160200192915050565b60208152600061189260208301846121d6565b80356001600160a01b038116811461222c57600080fd5b919050565b60006020828403121561224357600080fd5b61189282612215565b6000602080830181845280855180835260408601915060408160051b870101925083870160005b828110156122a157603f1988860301845261228f8583516121d6565b94509285019290850190600101612273565b5092979650505050505050565b6020808252825182820181905260009190848201906040850190845b818110156122ef5783516001600160a01b0316835292840192918401916001016122ca565b50909695505050505050565b6000806040838503121561230e57600080fd5b8235915061231e60208401612215565b90509250929050565b600061010080835261233b8184018c6121d6565b9050828103602084015261234f818b6121d6565b90508281036040840152612363818a6121d6565b9050828103606084015261237781896121d6565b9615156080840152505092151560a084015260c083019190915260e090910152949350505050565b634e487b7160e01b600052604160045260246000fd5b600082601f8301126123c657600080fd5b813567ffffffffffffffff808211156123e1576123e161239f565b604051601f8301601f19908116603f011681019082821181831017156124095761240961239f565b8160405283815286602085880101111561242257600080fd5b836020870160208301376000602085830101528094505050505092915050565b600080600080600060a0868803121561245a57600080fd5b61246386612215565b9450602086013567ffffffffffffffff8082111561248057600080fd5b61248c89838a016123b5565b955060408801359150808211156124a257600080fd5b6124ae89838a016123b5565b945060608801359150808211156124c457600080fd5b6124d089838a016123b5565b935060808801359150808211156124e657600080fd5b506124f3888289016123b5565b9150509295509295909350565b600081518084526020808501808196508360051b8101915082860160005b858110156125485782840389526125368483516121d6565b9885019893509084019060010161251e565b5091979650505050505050565b60208152600082516101208060208501526125746101408501836121d6565b91506020850151601f198086850301604087015261259284836121d6565b935060408701519150808685030160608701526125af84836121d6565b935060608701519150808685030160808701526125cc84836121d6565b9350608087015191506125e360a087018315159052565b60a087015180151560c0880152915060c087015160e087015260e08701519150610100828188015280880151925050808685030183870152506126268382612500565b9695505050505050565b6000806040838503121561264357600080fd5b61264c83612215565b9150602083013567ffffffffffffffff81111561266857600080fd5b612674858286016123b5565b9150509250929050565b60006020828403121561269057600080fd5b813567ffffffffffffffff8111156126a757600080fd5b6126b3848285016123b5565b949350505050565b60a0815260006126ce60a08301886121d6565b82810360208401526126e081886121d6565b905082810360408401526126f481876121d6565b94151560608401525050608001529392505050565b6000806040838503121561271c57600080fd5b61272583612215565b91506020830135801515811461273a57600080fd5b809150509250929050565b60008060006060848603121561275a57600080fd5b833567ffffffffffffffff8082111561277257600080fd5b61277e878388016123b5565b9450602086013591508082111561279457600080fd5b6127a0878388016123b5565b935060408601359150808211156127b657600080fd5b506127c3868287016123b5565b9150509250925092565b600181811c908216806127e157607f821691505b60208210810361280157634e487b7160e01b600052602260045260246000fd5b50919050565b634e487b7160e01b600052603260045260246000fd5b60006001820161283d57634e487b7160e01b600052601160045260246000fd5b5060010190565b601f82111561092957600081815260208120601f850160051c8101602086101561286b5750805b601f850160051c820191505b8181101561288a57828155600101612877565b505050505050565b815167ffffffffffffffff8111156128ac576128ac61239f565b6128c0816128ba84546127cd565b84612844565b602080601f8311600181146128f557600084156128dd5750858301515b600019600386901b1c1916600185901b17855561288a565b600085815260208120601f198616915b8281101561292457888601518255948401946001909101908401612905565b50858210156129425787850151600019600388901b60f8161c191681555b5050505050600190811b01905550565b60408152600061296560408301856121d6565b828103602084015261297781856121d6565b95945050505050565b600082516129928184602087016121b2565b919091019291505056fea49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775a26469706673582212201a9866b3244fe585025298cb426fae56af888e52a752ba75082733a85999947b64736f6c63430008140033436f6d706c6574696f6e20636572746966696361746520666f7220737065636966696320636f75727365734772616475617465206465677265652066726f6d206163637265646974656420696e737469747574696f6e496e6475737472792d7265636f676e697a65642070726f66657373696f6e616c2063657274696669636174696f6e446f63746f72616c206465677265652066726f6d206163637265646974656420696e737469747574696f6e556e6465726772616475617465206465677265652066726f6d206163637265646974656420696e737469747574696f6e537065636966696320736b696c6c20766572696669636174696f6e206261646765",
+  "deployedBytecode": "0x608060405234801561001057600080fd5b50600436106101cf5760003560e01c80635e9aab701161010457806391d14854116100a2578063cc13abbe11610071578063cc13abbe14610439578063d547741f1461044c578063df3598051461045f578063e7705db61461047257600080fd5b806391d14854146103f8578063947651ac1461040b578063a217fddf1461041e578063c1e481e31461042657600080fd5b806375b238fc116100de57806375b238fc146103785780637f8786311461038d5780638456cb59146103cc57806390cc1d71146103d457600080fd5b80635e9aab701461033d57806360c000d41461035d5780637443f7071461037057600080fd5b806336568abe116101715780634afd74551161014b5780634afd7455146103045780634b2bac3f146103175780634c32c35c1461032a5780635c975abb1461033257600080fd5b806336568abe146102c257806338a7543e146102d55780633f4ba83a146102fc57600080fd5b806316510b7a116101ad57806316510b7a1461023c578063248a9ca3146102515780632f2ff15d146102825780632fad59911461029757600080fd5b806301ffc9a7146101d457806307a585d0146101fc5780630d86acbb1461021c575b600080fd5b6101e76101e236600461216f565b610499565b60405190151581526020015b60405180910390f35b61020f61020a366004612199565b6104d0565b6040516101f39190612202565b61022f61022a366004612231565b61057c565b6040516101f3919061224c565b61024461066e565b6040516101f391906122ae565b61027461025f366004612199565b60009081526020819052604090206001015490565b6040519081526020016101f3565b6102956102903660046122fb565b6108a1565b005b6102aa6102a5366004612199565b6108cc565b6040516001600160a01b0390911681526020016101f3565b6102956102d03660046122fb565b6108f6565b6102e86102e3366004612231565b61092e565b6040516101f3989796959493929190612327565b610295610b95565b610295610312366004612231565b610bb8565b610295610325366004612442565b610c50565b610244610f7c565b60015460ff166101e7565b61035061034b366004612231565b610fde565b6040516101f39190612555565b61029561036b366004612231565b6113b6565b61022f61150e565b61027460008051602061299d83398151915281565b6101e761039b366004612630565b6004602090815260009283526040909220815180830184018051928152908401929093019190912091525460ff1681565b6102956115e7565b6103e76103e236600461267e565b611607565b6040516101f39594939291906126bb565b6101e76104063660046122fb565b6117dc565b6101e7610419366004612630565b611805565b610274600081565b610295610434366004612709565b611899565b610295610447366004612630565b61198b565b61029561045a3660046122fb565b611c1f565b61029561046d366004612745565b611c44565b6102747f0ce23c3e399818cfee81a7ab0880f714e53d7672b08df0fa62f2843416e1ea0981565b60006001600160e01b03198216637965db0b60e01b14806104ca57506301ffc9a760e01b6001600160e01b03198316145b92915050565b600681815481106104e057600080fd5b9060005260206000200160009150905080546104fb906127cd565b80601f0160208091040260200160405190810160405280929190818152602001828054610527906127cd565b80156105745780601f1061054957610100808354040283529160200191610574565b820191906000526020600020905b81548152906001019060200180831161055757829003601f168201915b505050505081565b6001600160a01b0381166000908152600260209081526040808320600701805482518185028101850190935280835260609492939192909184015b828210156106635783829060005260206000200180546105d6906127cd565b80601f0160208091040260200160405190810160405280929190818152602001828054610602906127cd565b801561064f5780601f106106245761010080835404028352916020019161064f565b820191906000526020600020905b81548152906001019060200180831161063257829003601f168201915b5050505050815260200190600101906105b7565b505050509050919050565b60606000805b60055481101561073557600260006005838154811061069557610695612807565b60009182526020808320909101546001600160a01b0316835282019290925260400190206004015460ff168015610710575060026000600583815481106106de576106de612807565b60009182526020808320909101546001600160a01b0316835282019290925260400190206004015460ff610100909104165b15610723578161071f8161281d565b9250505b8061072d8161281d565b915050610674565b508067ffffffffffffffff81111561074f5761074f61239f565b604051908082528060200260200182016040528015610778578160200160208202803683370190505b5091506000805b60055481101561089b5760026000600583815481106107a0576107a0612807565b60009182526020808320909101546001600160a01b0316835282019290925260400190206004015460ff16801561081b575060026000600583815481106107e9576107e9612807565b60009182526020808320909101546001600160a01b0316835282019290925260400190206004015460ff610100909104165b15610889576005818154811061083357610833612807565b9060005260206000200160009054906101000a90046001600160a01b031684838151811061086357610863612807565b6001600160a01b0390921660209283029190910190910152816108858161281d565b9250505b806108938161281d565b91505061077f565b50505090565b6000828152602081905260409020600101546108bc81611c6f565b6108c68383611c79565b50505050565b600581815481106108dc57600080fd5b6000918252602090912001546001600160a01b0316905081565b6001600160a01b038116331461091f5760405163334bd91960e11b815260040160405180910390fd5b6109298282611d0b565b505050565b600260205260009081526040902080548190610949906127cd565b80601f0160208091040260200160405190810160405280929190818152602001828054610975906127cd565b80156109c25780601f10610997576101008083540402835291602001916109c2565b820191906000526020600020905b8154815290600101906020018083116109a557829003601f168201915b5050505050908060010180546109d7906127cd565b80601f0160208091040260200160405190810160405280929190818152602001828054610a03906127cd565b8015610a505780601f10610a2557610100808354040283529160200191610a50565b820191906000526020600020905b815481529060010190602001808311610a3357829003601f168201915b505050505090806002018054610a65906127cd565b80601f0160208091040260200160405190810160405280929190818152602001828054610a91906127cd565b8015610ade5780601f10610ab357610100808354040283529160200191610ade565b820191906000526020600020905b815481529060010190602001808311610ac157829003601f168201915b505050505090806003018054610af3906127cd565b80601f0160208091040260200160405190810160405280929190818152602001828054610b1f906127cd565b8015610b6c5780601f10610b4157610100808354040283529160200191610b6c565b820191906000526020600020905b815481529060010190602001808311610b4f57829003601f168201915b50505060048401546005850154600690950154939460ff80831695610100909304169350915088565b60008051602061299d833981519152610bad81611c6f565b610bb5611d76565b50565b6001600160a01b038116600090815260026020526040902060040154610100900460ff16610c215760405162461bcd60e51b8152602060048201526011602482015270497373756572206e6f742061637469766560781b60448201526064015b60405180910390fd5b6001600160a01b0381166000908152600260205260408120600601805491610c488361281d565b919050555050565b60008051602061299d833981519152610c6881611c6f565b610c70611dc8565b6001600160a01b038616610cbf5760405162461bcd60e51b8152602060048201526016602482015275496e76616c696420697373756572206164647265737360501b6044820152606401610c18565b6000855111610d005760405162461bcd60e51b815260206004820152600d60248201526c13985b59481c995c5d5a5c9959609a1b6044820152606401610c18565b6000845111610d445760405162461bcd60e51b815260206004820152601060248201526f10dbdd5b9d1c9e481c995c5d5a5c995960821b6044820152606401610c18565b6001600160a01b038616600090815260026020526040902060040154610100900460ff1615610db55760405162461bcd60e51b815260206004820152601960248201527f49737375657220616c72656164792072656769737465726564000000000000006044820152606401610c18565b6040805161012081018252868152602080820187905281830186905260608201859052600060808301819052600160a08401524260c084015260e083018190528351818152918201909352909161010083019190610e23565b6060815260200190600190039081610e0e5790505b5090526001600160a01b038716600090815260026020526040902081518190610e4c9082612892565b5060208201516001820190610e619082612892565b5060408201516002820190610e769082612892565b5060608201516003820190610e8b9082612892565b50608082015160048201805460a085015161ffff1990911692151561ff00191692909217610100921515830217905560c0830151600583015560e083015160068301558201518051610ee79160078401916020909101906120b2565b5050600580546001810182556000919091527f036b6384b5eca791c62761152d0c79bb0604c104a5fb6f4eb0703f3154bb3db00180546001600160a01b0319166001600160a01b0389169081179091556040513392507fabcddd77d13dca111f108aaf498b9a78479c128abfb48ddca8d2cced21f8f72390610f6c9089908990612952565b60405180910390a3505050505050565b60606005805480602002602001604051908101604052809291908181526020018280548015610fd457602002820191906000526020600020905b81546001600160a01b03168152600190910190602001808311610fb6575b5050505050905090565b611031604051806101200160405280606081526020016060815260200160608152602001606081526020016000151581526020016000151581526020016000815260200160008152602001606081525090565b6001600160a01b0382166000908152600260205260409081902081516101208101909252805482908290611064906127cd565b80601f0160208091040260200160405190810160405280929190818152602001828054611090906127cd565b80156110dd5780601f106110b2576101008083540402835291602001916110dd565b820191906000526020600020905b8154815290600101906020018083116110c057829003601f168201915b505050505081526020016001820180546110f6906127cd565b80601f0160208091040260200160405190810160405280929190818152602001828054611122906127cd565b801561116f5780601f106111445761010080835404028352916020019161116f565b820191906000526020600020905b81548152906001019060200180831161115257829003601f168201915b50505050508152602001600282018054611188906127cd565b80601f01602080910402602001604051908101604052809291908181526020018280546111b4906127cd565b80156112015780601f106111d657610100808354040283529160200191611201565b820191906000526020600020905b8154815290600101906020018083116111e457829003601f168201915b5050505050815260200160038201805461121a906127cd565b80601f0160208091040260200160405190810160405280929190818152602001828054611246906127cd565b80156112935780601f1061126857610100808354040283529160200191611293565b820191906000526020600020905b81548152906001019060200180831161127657829003601f168201915b5050509183525050600482015460ff8082161515602080850191909152610100909204161515604080840191909152600584015460608401526006840154608084015260078401805482518185028101850190935280835260a090940193919290919060009084015b828210156113a857838290600052602060002001805461131b906127cd565b80601f0160208091040260200160405190810160405280929190818152602001828054611347906127cd565b80156113945780601f1061136957610100808354040283529160200191611394565b820191906000526020600020905b81548152906001019060200180831161137757829003601f168201915b5050505050815260200190600101906112fc565b505050915250909392505050565b7f0ce23c3e399818cfee81a7ab0880f714e53d7672b08df0fa62f2843416e1ea096113e081611c6f565b6113e8611dc8565b6001600160a01b038216600090815260026020526040902060040154610100900460ff166114505760405162461bcd60e51b8152602060048201526015602482015274125cdcdd595c881b9bdd081c9959da5cdd195c9959605a1b6044820152606401610c18565b6001600160a01b03821660009081526002602052604090206004015460ff16156114bc5760405162461bcd60e51b815260206004820152601760248201527f49737375657220616c72656164792076657269666965640000000000000000006044820152606401610c18565b6001600160a01b038216600081815260026020526040808220600401805460ff19166001179055513392917f0f2ac3422d2d1defe18540f5c57af61b3166c67bbc3b7f9d260d43d1568299dc91a35050565b60606006805480602002602001604051908101604052809291908181526020016000905b828210156115de578382906000526020600020018054611551906127cd565b80601f016020809104026020016040519081016040528092919081815260200182805461157d906127cd565b80156115ca5780601f1061159f576101008083540402835291602001916115ca565b820191906000526020600020905b8154815290600101906020018083116115ad57829003601f168201915b505050505081526020019060010190611532565b50505050905090565b60008051602061299d8339815191526115ff81611c6f565b610bb5611dee565b805160208183018101805160038252928201919093012091528054819061162d906127cd565b80601f0160208091040260200160405190810160405280929190818152602001828054611659906127cd565b80156116a65780601f1061167b576101008083540402835291602001916116a6565b820191906000526020600020905b81548152906001019060200180831161168957829003601f168201915b5050505050908060010180546116bb906127cd565b80601f01602080910402602001604051908101604052809291908181526020018280546116e7906127cd565b80156117345780601f1061170957610100808354040283529160200191611734565b820191906000526020600020905b81548152906001019060200180831161171757829003601f168201915b505050505090806002018054611749906127cd565b80601f0160208091040260200160405190810160405280929190818152602001828054611775906127cd565b80156117c25780601f10611797576101008083540402835291602001916117c2565b820191906000526020600020905b8154815290600101906020018083116117a557829003601f168201915b505050506003830154600490930154919260ff1691905085565b6000918252602082815260408084206001600160a01b0393909316845291905290205460ff1690565b6001600160a01b038216600090815260026020526040812060040154610100900460ff16801561185057506001600160a01b03831660009081526002602052604090206004015460ff165b801561189257506001600160a01b03831660009081526004602052604090819020905161187e908490612980565b9081526040519081900360200190205460ff165b9392505050565b60008051602061299d8339815191526118b181611c6f565b6118b9611dc8565b6001600160a01b0383166000908152600260205260409020600501546119195760405162461bcd60e51b8152602060048201526015602482015274125cdcdd595c881b9bdd081c9959da5cdd195c9959605a1b6044820152606401610c18565b6001600160a01b0383166000818152600260205260409081902060040180548515156101000261ff0019909116179055513391907ff3761d26aaeb21c2bc561611a4bc18b36ed0785ce274932a77c8f3b74aa702979061197e90861515815260200190565b60405180910390a3505050565b60008051602061299d8339815191526119a381611c6f565b6119ab611dc8565b6001600160a01b038316600090815260026020526040902060040154610100900460ff16611a0f5760405162461bcd60e51b8152602060048201526011602482015270497373756572206e6f742061637469766560781b6044820152606401610c18565b6001600160a01b03831660009081526002602052604090206004015460ff16611a705760405162461bcd60e51b8152602060048201526013602482015272125cdcdd595c881b9bdd081d995c9a599a5959606a1b6044820152606401610c18565b600382604051611a809190612980565b9081526040519081900360200190206003015460ff16611ae25760405162461bcd60e51b815260206004820152601760248201527f496e76616c69642063726564656e7469616c20747970650000000000000000006044820152606401610c18565b6001600160a01b038316600090815260046020526040908190209051611b09908490612980565b9081526040519081900360200190205460ff1615611b5e5760405162461bcd60e51b8152602060048201526012602482015271105b1c9958591e48185d5d1a1bdc9a5e995960721b6044820152606401610c18565b6001600160a01b03831660009081526004602052604090819020905160019190611b89908590612980565b9081526040805160209281900383019020805460ff1916931515939093179092556001600160a01b0385166000908152600282529182206007018054600181018255908352912001611bdb8382612892565b50336001600160a01b0316836001600160a01b03167f1d5a0872161b47688b49840e350c1b57197fd1686454b07c5912d667589ffd168460405161197e9190612202565b600082815260208190526040902060010154611c3a81611c6f565b6108c68383611d0b565b60008051602061299d833981519152611c5c81611c6f565b611c64611dc8565b6108c6848484611e29565b610bb58133612052565b6000611c8583836117dc565b611d03576000838152602081815260408083206001600160a01b03861684529091529020805460ff19166001179055611cbb3390565b6001600160a01b0316826001600160a01b0316847f2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d60405160405180910390a45060016104ca565b5060006104ca565b6000611d1783836117dc565b15611d03576000838152602081815260408083206001600160a01b0386168085529252808320805460ff1916905551339286917ff6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b9190a45060016104ca565b611d7e61208f565b6001805460ff191690557f5db9ee0a495bf2e6ff9c91a7834c1ba4fdd244a5e8aa4e537bd38aeae4b073aa335b6040516001600160a01b03909116815260200160405180910390a1565b60015460ff1615611dec5760405163d93c066560e01b815260040160405180910390fd5b565b611df6611dc8565b6001805460ff1916811790557f62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a25833611dab565b6000835111611e6f5760405162461bcd60e51b8152602060048201526012602482015271151e5c19481b985b59481c995c5d5a5c995960721b6044820152606401610c18565b6000825111611eb45760405162461bcd60e51b815260206004820152601160248201527010d85d1959dbdc9e481c995c5d5a5c9959607a1b6044820152606401610c18565b600383604051611ec49190612980565b9081526040519081900360200190206003015460ff1615611f275760405162461bcd60e51b815260206004820152601e60248201527f43726564656e7469616c207479706520616c72656164792065786973747300006044820152606401610c18565b6040518060a0016040528084815260200183815260200182815260200160011515815260200142815250600384604051611f619190612980565b90815260405190819003602001902081518190611f7e9082612892565b5060208201516001820190611f939082612892565b5060408201516002820190611fa89082612892565b50606082015160038201805460ff1916911515919091179055608090910151600490910155600680546001810182556000919091527ff652222313e28459528d920b65115c16c04f3efc82aaedc97be59f3f377c0d3f016120098482612892565b50336001600160a01b03167f5a807d8d89030f8aab12598a6d14043db0b4ff3854a3aa68efb66d9eeb6d24ce8484604051612045929190612952565b60405180910390a2505050565b61205c82826117dc565b61208b5760405163e2517d3f60e01b81526001600160a01b038216600482015260248101839052604401610c18565b5050565b60015460ff16611dec57604051638dfc202b60e01b815260040160405180910390fd5b8280548282559060005260206000209081019282156120f8579160200282015b828111156120f857825182906120e89082612892565b50916020019190600101906120d2565b50612104929150612108565b5090565b8082111561210457600061211c8282612125565b50600101612108565b508054612131906127cd565b6000825580601f10612141575050565b601f016020900490600052602060002090810190610bb591905b80821115612104576000815560010161215b565b60006020828403121561218157600080fd5b81356001600160e01b03198116811461189257600080fd5b6000602082840312156121ab57600080fd5b5035919050565b60005b838110156121cd5781810151838201526020016121b5565b50506000910152565b600081518084526121ee8160208601602086016121b2565b601f01601f19169290920160200192915050565b60208152600061189260208301846121d6565b80356001600160a01b038116811461222c57600080fd5b919050565b60006020828403121561224357600080fd5b61189282612215565b6000602080830181845280855180835260408601915060408160051b870101925083870160005b828110156122a157603f1988860301845261228f8583516121d6565b94509285019290850190600101612273565b5092979650505050505050565b6020808252825182820181905260009190848201906040850190845b818110156122ef5783516001600160a01b0316835292840192918401916001016122ca565b50909695505050505050565b6000806040838503121561230e57600080fd5b8235915061231e60208401612215565b90509250929050565b600061010080835261233b8184018c6121d6565b9050828103602084015261234f818b6121d6565b90508281036040840152612363818a6121d6565b9050828103606084015261237781896121d6565b9615156080840152505092151560a084015260c083019190915260e090910152949350505050565b634e487b7160e01b600052604160045260246000fd5b600082601f8301126123c657600080fd5b813567ffffffffffffffff808211156123e1576123e161239f565b604051601f8301601f19908116603f011681019082821181831017156124095761240961239f565b8160405283815286602085880101111561242257600080fd5b836020870160208301376000602085830101528094505050505092915050565b600080600080600060a0868803121561245a57600080fd5b61246386612215565b9450602086013567ffffffffffffffff8082111561248057600080fd5b61248c89838a016123b5565b955060408801359150808211156124a257600080fd5b6124ae89838a016123b5565b945060608801359150808211156124c457600080fd5b6124d089838a016123b5565b935060808801359150808211156124e657600080fd5b506124f3888289016123b5565b9150509295509295909350565b600081518084526020808501808196508360051b8101915082860160005b858110156125485782840389526125368483516121d6565b9885019893509084019060010161251e565b5091979650505050505050565b60208152600082516101208060208501526125746101408501836121d6565b91506020850151601f198086850301604087015261259284836121d6565b935060408701519150808685030160608701526125af84836121d6565b935060608701519150808685030160808701526125cc84836121d6565b9350608087015191506125e360a087018315159052565b60a087015180151560c0880152915060c087015160e087015260e08701519150610100828188015280880151925050808685030183870152506126268382612500565b9695505050505050565b6000806040838503121561264357600080fd5b61264c83612215565b9150602083013567ffffffffffffffff81111561266857600080fd5b612674858286016123b5565b9150509250929050565b60006020828403121561269057600080fd5b813567ffffffffffffffff8111156126a757600080fd5b6126b3848285016123b5565b949350505050565b60a0815260006126ce60a08301886121d6565b82810360208401526126e081886121d6565b905082810360408401526126f481876121d6565b94151560608401525050608001529392505050565b6000806040838503121561271c57600080fd5b61272583612215565b91506020830135801515811461273a57600080fd5b809150509250929050565b60008060006060848603121561275a57600080fd5b833567ffffffffffffffff8082111561277257600080fd5b61277e878388016123b5565b9450602086013591508082111561279457600080fd5b6127a0878388016123b5565b935060408601359150808211156127b657600080fd5b506127c3868287016123b5565b9150509250925092565b600181811c908216806127e157607f821691505b60208210810361280157634e487b7160e01b600052602260045260246000fd5b50919050565b634e487b7160e01b600052603260045260246000fd5b60006001820161283d57634e487b7160e01b600052601160045260246000fd5b5060010190565b601f82111561092957600081815260208120601f850160051c8101602086101561286b5750805b601f850160051c820191505b8181101561288a57828155600101612877565b505050505050565b815167ffffffffffffffff8111156128ac576128ac61239f565b6128c0816128ba84546127cd565b84612844565b602080601f8311600181146128f557600084156128dd5750858301515b600019600386901b1c1916600185901b17855561288a565b600085815260208120601f198616915b8281101561292457888601518255948401946001909101908401612905565b50858210156129425787850151600019600388901b60f8161c191681555b5050505050600190811b01905550565b60408152600061296560408301856121d6565b828103602084015261297781856121d6565b95945050505050565b600082516129928184602087016121b2565b919091019291505056fea49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775a26469706673582212201a9866b3244fe585025298cb426fae56af888e52a752ba75082733a85999947b64736f6c63430008140033",
+  "devdoc": {
+    "details": "Registry contract for managing approved credential issuers and verification standards",
+    "errors": {
+      "AccessControlBadConfirmation()": [
+        {
+          "details": "The caller of a function is not the expected one. NOTE: Don't confuse with {AccessControlUnauthorizedAccount}."
+        }
+      ],
+      "AccessControlUnauthorizedAccount(address,bytes32)": [
+        {
+          "details": "The `account` is missing a role."
+        }
+      ],
+      "EnforcedPause()": [
+        {
+          "details": "The operation failed because the contract is paused."
+        }
+      ],
+      "ExpectedPause()": [
+        {
+          "details": "The operation failed because the contract is not paused."
+        }
+      ]
+    },
+    "events": {
+      "Paused(address)": {
+        "details": "Emitted when the pause is triggered by `account`."
+      },
+      "RoleAdminChanged(bytes32,bytes32,bytes32)": {
+        "details": "Emitted when `newAdminRole` is set as ``role``'s admin role, replacing `previousAdminRole` `DEFAULT_ADMIN_ROLE` is the starting admin for all roles, despite {RoleAdminChanged} not being emitted to signal this."
+      },
+      "RoleGranted(bytes32,address,address)": {
+        "details": "Emitted when `account` is granted `role`. `sender` is the account that originated the contract call. This account bears the admin role (for the granted role). Expected in cases where the role was granted using the internal {AccessControl-_grantRole}."
+      },
+      "RoleRevoked(bytes32,address,address)": {
+        "details": "Emitted when `account` is revoked `role`. `sender` is the account that originated the contract call:   - if using `revokeRole`, it is the admin role bearer   - if using `renounceRole`, it is the role bearer (i.e. `account`)"
+      },
+      "Unpaused(address)": {
+        "details": "Emitted when the pause is lifted by `account`."
+      }
+    },
+    "kind": "dev",
+    "methods": {
+      "addCredentialType(string,string,string)": {
+        "details": "Add a new credential type",
+        "params": {
+          "category": "Category of the credential",
+          "description": "Description of the credential type",
+          "typeName": "Name of the credential type"
+        }
+      },
+      "authorizeIssuerForCredentialType(address,string)": {
+        "details": "Authorize an issuer to issue a specific credential type",
+        "params": {
+          "credentialType": "Type of credential to authorize",
+          "issuerAddress": "Address of the issuer"
+        }
+      },
+      "constructor": {
+        "details": "Constructor",
+        "params": {
+          "initialAdmin": "Address that will receive admin role"
+        }
+      },
+      "getAllCredentialTypes()": {
+        "details": "Get all available credential types",
+        "returns": {
+          "types": "Array of credential type names"
+        }
+      },
+      "getAllIssuers()": {
+        "details": "Get all registered issuers",
+        "returns": {
+          "addresses": "Array of issuer addresses"
+        }
+      },
+      "getIssuerCredentialTypes(address)": {
+        "details": "Get all authorized credential types for an issuer",
+        "params": {
+          "issuerAddress": "Address of the issuer"
+        },
+        "returns": {
+          "_0": "credentialTypes Array of authorized credential types"
+        }
+      },
+      "getIssuerInfo(address)": {
+        "details": "Get issuer information",
+        "params": {
+          "issuerAddress": "Address of the issuer"
+        },
+        "returns": {
+          "issuerInfo": "Complete issuer information"
+        }
+      },
+      "getRoleAdmin(bytes32)": {
+        "details": "Returns the admin role that controls `role`. See {grantRole} and {revokeRole}. To change a role's admin, use {_setRoleAdmin}."
+      },
+      "getVerifiedIssuers()": {
+        "details": "Get verified issuers only",
+        "returns": {
+          "verifiedIssuers": "Array of verified issuer addresses"
+        }
+      },
+      "grantRole(bytes32,address)": {
+        "details": "Grants `role` to `account`. If `account` had not been already granted `role`, emits a {RoleGranted} event. Requirements: - the caller must have ``role``'s admin role. May emit a {RoleGranted} event."
+      },
+      "hasRole(bytes32,address)": {
+        "details": "Returns `true` if `account` has been granted `role`."
+      },
+      "incrementCredentialCount(address)": {
+        "details": "Increment credential count for an issuer (called by VeriCredNFT contract)",
+        "params": {
+          "issuerAddress": "Address of the issuer"
+        }
+      },
+      "isIssuerAuthorized(address,string)": {
+        "details": "Check if an issuer is authorized to issue a specific credential type",
+        "params": {
+          "credentialType": "Type of credential",
+          "issuerAddress": "Address of the issuer"
+        },
+        "returns": {
+          "authorized": "Whether the issuer is authorized"
+        }
+      },
+      "pause()": {
+        "details": "Emergency pause"
+      },
+      "paused()": {
+        "details": "Returns true if the contract is paused, and false otherwise."
+      },
+      "registerIssuer(address,string,string,string,string)": {
+        "details": "Register a new issuer",
+        "params": {
+          "contactEmail": "Contact email",
+          "country": "Country of operation",
+          "issuerAddress": "Address of the issuer",
+          "name": "Institution/Organization name",
+          "website": "Official website"
+        }
+      },
+      "renounceRole(bytes32,address)": {
+        "details": "Revokes `role` from the calling account. Roles are often managed via {grantRole} and {revokeRole}: this function's purpose is to provide a mechanism for accounts to lose their privileges if they are compromised (such as when a trusted device is misplaced). If the calling account had been revoked `role`, emits a {RoleRevoked} event. Requirements: - the caller must be `callerConfirmation`. May emit a {RoleRevoked} event."
+      },
+      "revokeRole(bytes32,address)": {
+        "details": "Revokes `role` from `account`. If `account` had been granted `role`, emits a {RoleRevoked} event. Requirements: - the caller must have ``role``'s admin role. May emit a {RoleRevoked} event."
+      },
+      "setIssuerStatus(address,bool)": {
+        "details": "Change issuer status (activate/deactivate)",
+        "params": {
+          "isActive": "New status",
+          "issuerAddress": "Address of the issuer"
+        }
+      },
+      "supportsInterface(bytes4)": {
+        "details": "Returns true if this contract implements the interface defined by `interfaceId`. See the corresponding https://eips.ethereum.org/EIPS/eip-165#how-interfaces-are-identified[ERC section] to learn more about how these ids are created. This function call must use less than 30 000 gas."
+      },
+      "unpause()": {
+        "details": "Unpause"
+      },
+      "verifyIssuer(address)": {
+        "details": "Verify an issuer (mark as verified after due diligence)",
+        "params": {
+          "issuerAddress": "Address of the issuer to verify"
+        }
+      }
+    },
+    "title": "VeriCredRegistry",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "notice": "This contract maintains a whitelist of approved educational institutions and certification bodies",
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 27,
+        "contract": "contracts/VeriCredRegistry.sol:VeriCredRegistry",
+        "label": "_roles",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_mapping(t_bytes32,t_struct(RoleData)22_storage)"
+      },
+      {
+        "astId": 2583,
+        "contract": "contracts/VeriCredRegistry.sol:VeriCredRegistry",
+        "label": "_paused",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_bool"
+      },
+      {
+        "astId": 8991,
+        "contract": "contracts/VeriCredRegistry.sol:VeriCredRegistry",
+        "label": "issuers",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_mapping(t_address,t_struct(IssuerInfo)8975_storage)"
+      },
+      {
+        "astId": 8996,
+        "contract": "contracts/VeriCredRegistry.sol:VeriCredRegistry",
+        "label": "credentialTypes",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_mapping(t_string_memory_ptr,t_struct(CredentialType)8986_storage)"
+      },
+      {
+        "astId": 9002,
+        "contract": "contracts/VeriCredRegistry.sol:VeriCredRegistry",
+        "label": "issuerCredentialTypes",
+        "offset": 0,
+        "slot": "4",
+        "type": "t_mapping(t_address,t_mapping(t_string_memory_ptr,t_bool))"
+      },
+      {
+        "astId": 9005,
+        "contract": "contracts/VeriCredRegistry.sol:VeriCredRegistry",
+        "label": "issuerAddresses",
+        "offset": 0,
+        "slot": "5",
+        "type": "t_array(t_address)dyn_storage"
+      },
+      {
+        "astId": 9008,
+        "contract": "contracts/VeriCredRegistry.sol:VeriCredRegistry",
+        "label": "credentialTypeNames",
+        "offset": 0,
+        "slot": "6",
+        "type": "t_array(t_string_storage)dyn_storage"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_array(t_address)dyn_storage": {
+        "base": "t_address",
+        "encoding": "dynamic_array",
+        "label": "address[]",
+        "numberOfBytes": "32"
+      },
+      "t_array(t_string_storage)dyn_storage": {
+        "base": "t_string_storage",
+        "encoding": "dynamic_array",
+        "label": "string[]",
+        "numberOfBytes": "32"
+      },
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      },
+      "t_bytes32": {
+        "encoding": "inplace",
+        "label": "bytes32",
+        "numberOfBytes": "32"
+      },
+      "t_mapping(t_address,t_bool)": {
+        "encoding": "mapping",
+        "key": "t_address",
+        "label": "mapping(address => bool)",
+        "numberOfBytes": "32",
+        "value": "t_bool"
+      },
+      "t_mapping(t_address,t_mapping(t_string_memory_ptr,t_bool))": {
+        "encoding": "mapping",
+        "key": "t_address",
+        "label": "mapping(address => mapping(string => bool))",
+        "numberOfBytes": "32",
+        "value": "t_mapping(t_string_memory_ptr,t_bool)"
+      },
+      "t_mapping(t_address,t_struct(IssuerInfo)8975_storage)": {
+        "encoding": "mapping",
+        "key": "t_address",
+        "label": "mapping(address => struct VeriCredRegistry.IssuerInfo)",
+        "numberOfBytes": "32",
+        "value": "t_struct(IssuerInfo)8975_storage"
+      },
+      "t_mapping(t_bytes32,t_struct(RoleData)22_storage)": {
+        "encoding": "mapping",
+        "key": "t_bytes32",
+        "label": "mapping(bytes32 => struct AccessControl.RoleData)",
+        "numberOfBytes": "32",
+        "value": "t_struct(RoleData)22_storage"
+      },
+      "t_mapping(t_string_memory_ptr,t_bool)": {
+        "encoding": "mapping",
+        "key": "t_string_memory_ptr",
+        "label": "mapping(string => bool)",
+        "numberOfBytes": "32",
+        "value": "t_bool"
+      },
+      "t_mapping(t_string_memory_ptr,t_struct(CredentialType)8986_storage)": {
+        "encoding": "mapping",
+        "key": "t_string_memory_ptr",
+        "label": "mapping(string => struct VeriCredRegistry.CredentialType)",
+        "numberOfBytes": "32",
+        "value": "t_struct(CredentialType)8986_storage"
+      },
+      "t_string_memory_ptr": {
+        "encoding": "bytes",
+        "label": "string",
+        "numberOfBytes": "32"
+      },
+      "t_string_storage": {
+        "encoding": "bytes",
+        "label": "string",
+        "numberOfBytes": "32"
+      },
+      "t_struct(CredentialType)8986_storage": {
+        "encoding": "inplace",
+        "label": "struct VeriCredRegistry.CredentialType",
+        "members": [
+          {
+            "astId": 8977,
+            "contract": "contracts/VeriCredRegistry.sol:VeriCredRegistry",
+            "label": "name",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_string_storage"
+          },
+          {
+            "astId": 8979,
+            "contract": "contracts/VeriCredRegistry.sol:VeriCredRegistry",
+            "label": "category",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_string_storage"
+          },
+          {
+            "astId": 8981,
+            "contract": "contracts/VeriCredRegistry.sol:VeriCredRegistry",
+            "label": "description",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_string_storage"
+          },
+          {
+            "astId": 8983,
+            "contract": "contracts/VeriCredRegistry.sol:VeriCredRegistry",
+            "label": "isActive",
+            "offset": 0,
+            "slot": "3",
+            "type": "t_bool"
+          },
+          {
+            "astId": 8985,
+            "contract": "contracts/VeriCredRegistry.sol:VeriCredRegistry",
+            "label": "createdDate",
+            "offset": 0,
+            "slot": "4",
+            "type": "t_uint256"
+          }
+        ],
+        "numberOfBytes": "160"
+      },
+      "t_struct(IssuerInfo)8975_storage": {
+        "encoding": "inplace",
+        "label": "struct VeriCredRegistry.IssuerInfo",
+        "members": [
+          {
+            "astId": 8957,
+            "contract": "contracts/VeriCredRegistry.sol:VeriCredRegistry",
+            "label": "name",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_string_storage"
+          },
+          {
+            "astId": 8959,
+            "contract": "contracts/VeriCredRegistry.sol:VeriCredRegistry",
+            "label": "country",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_string_storage"
+          },
+          {
+            "astId": 8961,
+            "contract": "contracts/VeriCredRegistry.sol:VeriCredRegistry",
+            "label": "website",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_string_storage"
+          },
+          {
+            "astId": 8963,
+            "contract": "contracts/VeriCredRegistry.sol:VeriCredRegistry",
+            "label": "contactEmail",
+            "offset": 0,
+            "slot": "3",
+            "type": "t_string_storage"
+          },
+          {
+            "astId": 8965,
+            "contract": "contracts/VeriCredRegistry.sol:VeriCredRegistry",
+            "label": "isVerified",
+            "offset": 0,
+            "slot": "4",
+            "type": "t_bool"
+          },
+          {
+            "astId": 8967,
+            "contract": "contracts/VeriCredRegistry.sol:VeriCredRegistry",
+            "label": "isActive",
+            "offset": 1,
+            "slot": "4",
+            "type": "t_bool"
+          },
+          {
+            "astId": 8969,
+            "contract": "contracts/VeriCredRegistry.sol:VeriCredRegistry",
+            "label": "registrationDate",
+            "offset": 0,
+            "slot": "5",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 8971,
+            "contract": "contracts/VeriCredRegistry.sol:VeriCredRegistry",
+            "label": "credentialsIssued",
+            "offset": 0,
+            "slot": "6",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 8974,
+            "contract": "contracts/VeriCredRegistry.sol:VeriCredRegistry",
+            "label": "credentialTypes",
+            "offset": 0,
+            "slot": "7",
+            "type": "t_array(t_string_storage)dyn_storage"
+          }
+        ],
+        "numberOfBytes": "256"
+      },
+      "t_struct(RoleData)22_storage": {
+        "encoding": "inplace",
+        "label": "struct AccessControl.RoleData",
+        "members": [
+          {
+            "astId": 19,
+            "contract": "contracts/VeriCredRegistry.sol:VeriCredRegistry",
+            "label": "hasRole",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_mapping(t_address,t_bool)"
+          },
+          {
+            "astId": 21,
+            "contract": "contracts/VeriCredRegistry.sol:VeriCredRegistry",
+            "label": "adminRole",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_bytes32"
+          }
+        ],
+        "numberOfBytes": "64"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}
