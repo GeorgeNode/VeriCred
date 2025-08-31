@@ -29,26 +29,29 @@ VeriCred is a tamper-proof credential verification platform built on Lisk Layer-
 
 ## 📋 Contract Addresses (Lisk Sepolia)
 
-| Contract | Address | Description |
-|----------|---------|-------------|
+| Contract         | Address                                      | Description                          |
+| ---------------- | -------------------------------------------- | ------------------------------------ |
 | VeriCredRegistry | `0xfcDB4564c18A9134002b9771816092C9693622e3` | Manages issuers and credential types |
-| VeriCredNFT | `0x927b167526bAbB9be047421db732C663a0b77B11` | Issues and manages credential NFTs |
+| VeriCredNFT      | `0x927b167526bAbB9be047421db732C663a0b77B11` | Issues and manages credential NFTs   |
 
 ## 🎯 Use Cases
 
 ### 🎓 Educational Institutions
+
 - Issue tamper-proof diplomas and certificates
 - Reduce administrative burden of verification requests
 - Enable students to instantly prove qualifications
 - Combat credential fraud and forgery
 
 ### 🏢 Employers & Organizations
+
 - Instantly verify candidate qualifications
 - Reduce hiring risks and costs
 - Issue professional certifications
 - Create transparent development paths
 
 ### 🌍 Emerging Markets
+
 - Access to global credential verification
 - Enable cross-border education and employment
 - Reduce barriers to international opportunities
@@ -87,6 +90,7 @@ VeriCred is a tamper-proof credential verification platform built on Lisk Layer-
 ### Installation
 
 1. **Clone the repository**
+
    ```bash
    git clone https://github.com/GeorgeNode/VeriCred.git
    cd VeriCred
@@ -94,6 +98,7 @@ VeriCred is a tamper-proof credential verification platform built on Lisk Layer-
    ```
 
 2. **Environment Setup**
+
    ```bash
    cd packages/hardhat
    cp .env.example .env
@@ -101,13 +106,14 @@ VeriCred is a tamper-proof credential verification platform built on Lisk Layer-
    ```
 
 3. **Run Local Development**
+
    ```bash
    # Terminal 1: Start local blockchain
    yarn chain
-   
+
    # Terminal 2: Deploy contracts
    yarn deploy
-   
+
    # Terminal 3: Start frontend
    yarn start
    ```
@@ -133,15 +139,19 @@ yarn checklist
 ## 📖 How It Works
 
 ### 1. **Issuer Registration**
+
 Authorized institutions register in the VeriCredRegistry contract with admin approval.
 
 ### 2. **Credential Issuance**
+
 Verified issuers mint soulbound NFTs containing credential metadata to recipient wallets.
 
 ### 3. **Instant Verification**
+
 Anyone can verify credential authenticity by checking the blockchain record.
 
 ### 4. **Tamper-Proof Storage**
+
 All credential data is immutably stored on Lisk, preventing fraud and forgery.
 
 ## 🧪 Testing
@@ -164,10 +174,12 @@ yarn test:coverage
 ### Lisk Sepolia Testnet
 
 1. **Get testnet funds**
+
    - [Superchain Faucet](https://app.optimism.io/faucet)
    - [Paradigm Faucet](https://faucet.paradigm.xyz/)
 
 2. **Deploy to testnet**
+
    ```bash
    yarn deploy --network liskSepolia
    ```
